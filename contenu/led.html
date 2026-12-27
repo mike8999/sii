@@ -1,0 +1,18 @@
+<ul class="but"><li>Brancher une LED dans le bon sens</li><li>Calculer sa résistance</li></ul>
+<h2>Trouve la bonne résistance</h2><div data-lab="led"></div>
+<div class="loi"><b>L'objectif</b><p>Entre 10 et 20 mA, la LED éclaire bien et ne risque rien.</p></div>
+<h2>Le calcul en trois étapes</h2><p>LED rouge (2 V) sur 5 V, avec 15 mA.</p><ol class="et"><li><span>Tension pour la résistance : 5 − 2 = <b>3 V</b></span></li><li><span>Loi d'Ohm : 3 / 0,015 = <b>200 Ω</b></span></li><li><span>Valeur E12 juste au-dessus : <b>220 Ω</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b><p>Prendre la valeur juste en dessous. Moins de résistance, c'est plus de courant : la LED n'est plus protégée.</p></div>
+<h2>Un seul sens possible</h2><figure data-f="led"><figcaption>Le courant entre par l'anode (A) et sort par la cathode (K), côté trait.</figcaption></figure><p>À l'envers, le courant ne passe pas et la LED reste éteinte.</p>
+<details><summary>Tension selon la couleur</summary><p><b>Rouge, orange, jaune</b> : 1,8 à 2,2 V<br><b>Verte</b> : 2 à 3 V selon le modèle<br><b>Bleue, blanche</b> : 3 à 3,3 V</p></details>
+<details><summary>Le programme pour la faire clignoter</summary><pre>void setup() {
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(2, HIGH);  // allumée
+  delay(500);
+  digitalWrite(2, LOW);   // éteinte
+  delay(500);
+}</pre></details>
+<div data-quiz="led"></div>

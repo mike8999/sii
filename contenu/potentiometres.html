@@ -1,0 +1,15 @@
+<ul class="but"><li>Brancher un potentiomètre</li><li>Lire sa position avec Arduino</li></ul>
+<h2>Un pont diviseur que l'on règle à la main</h2><div data-lab="pot"></div>
+<div class="loi"><b>L'idée</b><p>Le curseur partage la résistance en deux. En tournant, tu choisis une tension entre 0 et 5 V.</p></div>
+<h2>Trois fils à brancher</h2><figure data-f="potino"></figure><ol class="et"><li><span>Une extrémité sur <b>+5 V</b></span></li><li><span>L'autre extrémité sur <b>GND</b></span></li><li><span>Le curseur, au milieu, sur <b>A0</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b><p>Oublier le fil GND. Il n'y a plus de partage : la valeur reste bloquée près de 1023.</p></div>
+<h2>De la tension au nombre</h2><p><code>analogRead()</code> transforme 0 à 5 V en un nombre de <b>0 à 1023</b>.</p><pre>void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int val = analogRead(A0);
+  Serial.println(val);
+  delay(100);  // 10 fois/s
+}</pre>
+<div data-quiz="potentiometre"></div>

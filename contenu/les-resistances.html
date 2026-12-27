@@ -1,0 +1,10 @@
+<ul class="but"><li>Utiliser la loi d'Ohm</li><li>Lire les couleurs</li><li>Choisir une résistance</li></ul>
+<h2>Plus de résistance, moins de courant</h2><div data-lab="ohm"></div>
+<div class="loi"><b>Loi d'Ohm</b><p>U = R × I, donc I = U / R. U en volts, R en ohms, I en ampères.</p></div>
+<div class="piege"><b>Piège fréquent</b><p>Oublier de convertir. 20 mA = 0,020 A et 1 kΩ = 1 000 Ω. Fais-le avant de calculer.</p></div>
+<h2>Lire sa valeur grâce aux couleurs</h2><figure data-f="bandes"><figcaption>Rouge 2, rouge 2, marron : un zéro. Résultat : 220 Ω. L'anneau or donne la précision, ± 5 %.</figcaption></figure><div class="bandes" id="bandes"></div><p>Place l'anneau or à droite. Les deux premiers anneaux donnent les chiffres, le troisième donne le nombre de zéros.</p>
+<details><summary>Une phrase pour retenir l'ordre</summary><p>« <b>N</b>e <b>M</b>angez <b>R</b>ien <b>O</b>u <b>J</b>eûnez, <b>V</b>oilà <b>B</b>ien <b>V</b>otre <b>G</b>rande <b>B</b>êtise » : noir, marron, rouge, orange, jaune, vert, bleu, violet, gris, blanc.</p></details>
+<h2>Vérifier qu'elle ne va pas brûler</h2><p>Une résistance chauffe. Calcule la puissance P = U × I, puis prends un modèle qui supporte <b>au moins le double</b>.</p><p>Exemple : 3 V et 14 mA donnent 0,04 W. Une petite résistance de ¼ W suffit.</p>
+<details><summary>Quelles valeurs existent dans le commerce ?</summary><p>On n'achète pas n'importe quelle valeur. La série la plus utile en classe est la <b>E12</b> :</p><p><b>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</b></p><p>Chaque nombre existe aussi multiplié par 10, 100, 1 000… Avec 22, tu trouves 220 Ω, 2,2 kΩ, 22 kΩ.</p></details>
+<details><summary>Avec un bouton : pull-up et pull-down</summary><p>Une entrée reliée à rien lit 0 ou 1 au hasard. Une résistance de 10 kΩ lui donne une valeur sûre quand personne n'appuie.</p><figure data-f="pull"><figcaption>À gauche, pull-down : appuyer donne 1. À droite, pull-up : appuyer donne 0.</figcaption></figure><p>La carte Arduino contient déjà une résistance de pull-up :</p><pre>pinMode(2, INPUT_PULLUP);  // bouton entre D2 et GND</pre></details>
+<div data-quiz="resistances"></div>

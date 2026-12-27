@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les résistances et la loi d&#x27;Ohm</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Comment régler le courant ?</h1><p>Avec une résistance. Plus sa valeur en ohms (Ω) est grande, moins il passe de courant.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Utiliser la loi d'Ohm</li><li>Lire les couleurs</li><li>Choisir une résistance</li></ul>
+<h2 id="plus-de-resistance-moins-de-courant">Plus de résistance, moins de courant</h2><div data-lab="ohm"></div>
+<div class="loi"><b>Loi d'Ohm</b><p>U = R × I, donc I = U / R. U en volts, R en ohms, I en ampères.</p></div>
+<div class="piege"><b>Piège fréquent</b><p>Oublier de convertir. 20 mA = 0,020 A et 1 kΩ = 1 000 Ω. Fais-le avant de calculer.</p></div>
+<h2 id="lire-sa-valeur-grace-aux-couleurs">Lire sa valeur grâce aux couleurs</h2><figure data-f="bandes"><figcaption>Rouge 2, rouge 2, marron : un zéro. Résultat : 220 Ω. L'anneau or donne la précision, ± 5 %.</figcaption></figure><div class="bandes" id="bandes"></div><p>Place l'anneau or à droite. Les deux premiers anneaux donnent les chiffres, le troisième donne le nombre de zéros.</p>
+<details id="une-phrase-pour-retenir-l-ordre"><summary>Une phrase pour retenir l'ordre</summary><p>« <b>N</b>e <b>M</b>angez <b>R</b>ien <b>O</b>u <b>J</b>eûnez, <b>V</b>oilà <b>B</b>ien <b>V</b>otre <b>G</b>rande <b>B</b>êtise » : noir, marron, rouge, orange, jaune, vert, bleu, violet, gris, blanc.</p></details>
+<h2 id="verifier-qu-elle-ne-va-pas-bruler">Vérifier qu'elle ne va pas brûler</h2><p>Une résistance chauffe. Calcule la puissance P = U × I, puis prends un modèle qui supporte <b>au moins le double</b>.</p><p>Exemple : 3 V et 14 mA donnent 0,04 W. Une petite résistance de ¼ W suffit.</p>
+<details id="quelles-valeurs-existent-dans-le-commerce"><summary>Quelles valeurs existent dans le commerce ?</summary><p>On n'achète pas n'importe quelle valeur. La série la plus utile en classe est la <b>E12</b> :</p><p><b>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</b></p><p>Chaque nombre existe aussi multiplié par 10, 100, 1 000… Avec 22, tu trouves 220 Ω, 2,2 kΩ, 22 kΩ.</p></details>
+<details id="avec-un-bouton-pull-up-et-pull-down"><summary>Avec un bouton : pull-up et pull-down</summary><p>Une entrée reliée à rien lit 0 ou 1 au hasard. Une résistance de 10 kΩ lui donne une valeur sûre quand personne n'appuie.</p><figure data-f="pull"><figcaption>À gauche, pull-down : appuyer donne 1. À droite, pull-up : appuyer donne 0.</figcaption></figure><p>La carte Arduino contient déjà une résistance de pull-up :</p><pre>pinMode(2, INPUT_PULLUP);  // bouton entre D2 et GND</pre></details>
+<div data-quiz="resistances"></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli><b>Simulateur de circuits</b><span>Câbler et mesurer avec les symboles NF</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite"><a href="../lois-des-circuits/">← Où va le courant ?</a><a href="../pont-diviseur/">Comment réduire une tension ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/site.js"></script>
+</body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La LED et sa résistance</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Comment allumer une LED sans la griller ?</h1><p>Branchée seule sur 5 V, elle laisse passer trop de courant. Il lui faut toujours une résistance en série.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Brancher une LED dans le bon sens</li><li>Calculer sa résistance</li></ul>
+<h2 id="trouve-la-bonne-resistance">Trouve la bonne résistance</h2><div data-lab="led"></div>
+<div class="loi"><b>L'objectif</b><p>Entre 10 et 20 mA, la LED éclaire bien et ne risque rien.</p></div>
+<h2 id="le-calcul-en-trois-etapes">Le calcul en trois étapes</h2><p>LED rouge (2 V) sur 5 V, avec 15 mA.</p><ol class="et"><li><span>Tension pour la résistance : 5 − 2 = <b>3 V</b></span></li><li><span>Loi d'Ohm : 3 / 0,015 = <b>200 Ω</b></span></li><li><span>Valeur E12 juste au-dessus : <b>220 Ω</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b><p>Prendre la valeur juste en dessous. Moins de résistance, c'est plus de courant : la LED n'est plus protégée.</p></div>
+<h2 id="un-seul-sens-possible">Un seul sens possible</h2><figure data-f="led"><figcaption>Le courant entre par l'anode (A) et sort par la cathode (K), côté trait.</figcaption></figure><p>À l'envers, le courant ne passe pas et la LED reste éteinte.</p>
+<details id="tension-selon-la-couleur"><summary>Tension selon la couleur</summary><p><b>Rouge, orange, jaune</b> : 1,8 à 2,2 V<br><b>Verte</b> : 2 à 3 V selon le modèle<br><b>Bleue, blanche</b> : 3 à 3,3 V</p></details>
+<details id="le-programme-pour-la-faire-clignoter"><summary>Le programme pour la faire clignoter</summary><pre>void setup() {
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(2, HIGH);  // allumée
+  delay(500);
+  digitalWrite(2, LOW);   // éteinte
+  delay(500);
+}</pre></details>
+<div data-quiz="led"></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli><b>Simulateur de circuits</b><span>Câbler et mesurer avec les symboles NF</span></a><a href="/isole-x/moniteur-arduino/" data-appli><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite"><a href="../potentiometres/">← Comment lire un bouton rotatif ?</a><a href="../exercices-electricite/">À toi de jouer →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/site.js"></script>
+</body></html>

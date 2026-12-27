@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les lois des nœuds et des mailles</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Où va le courant ?</h1><p>Deux fils se rejoignent : 2 A arrivent par l'un, 3 A par l'autre. Combien d'ampères repartent ?</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Trouver un courant manquant</li><li>Trouver une tension manquante</li></ul>
+<h2 id="le-courant-ne-se-perd-pas">Le courant ne se perd pas</h2><div data-lab="noeud"></div>
+<div class="loi"><b>Loi des nœuds</b><p>Ce qui arrive à un nœud est égal à ce qui en repart.</p></div>
+<div class="piege"><b>Piège fréquent</b><p>Une lampe n'« use » pas le courant. Il y a autant d'ampères après la lampe qu'avant.</p></div>
+<h2 id="la-tension-se-partage">La tension se partage</h2><p>La pile fournit 9 V. La résistance en prend 3, la lampe prend les 6 restants.</p><figure data-f="tour"></figure><p class="eq">9 V = 3 V + 6 V</p>
+<div class="loi"><b>Loi des mailles</b><p>Dans une boucle, la tension de la pile est égale à la somme des tensions des composants. Un fil, lui, ne prend rien : 0 V.</p></div>
+<h2 id="dans-quel-sens-dessiner-les-fleches">Dans quel sens dessiner les flèches ?</h2><div class="duo"><div><figure data-f="recep"></figure><p><b>Il reçoit l'énergie</b> (résistance, lampe) : U et I en sens opposés.</p></div><div><figure data-f="gene"></figure><p><b>Il fournit l'énergie</b> (pile) : U et I dans le même sens.</p></div></div>
+<details id="les-mots-a-connaitre-nud-branche-maille"><summary>Les mots à connaître : nœud, branche, maille</summary><p><b>Nœud</b> : point où au moins trois fils se rejoignent.<br><b>Branche</b> : chemin entre deux nœuds. Le courant y est le même partout.<br><b>Maille</b> : boucle fermée, on revient au point de départ.</p><p>Les deux lois de cette page s'appellent aussi les <b>lois de Kirchhoff</b>.</p><p>Combien de mailles ici ? Compte avant de lire la suite.</p><figure data-f="mailles"></figure><p>Trois : la gauche, la droite, et le grand tour extérieur.</p></details>
+<div data-quiz="lois"></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli><b>Simulateur de circuits</b><span>Câbler et mesurer avec les symboles NF</span></a><a href="/isole-x/qcm/lois-electricite/" data-appli><b>QCM Lois de l&#x27;électricité</b><span>Des questions corrigées pour vérifier tes acquis</span></a></div>
+<nav class="suite"><span></span><a href="../les-resistances/">Comment régler le courant ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/site.js"></script>
+</body></html>

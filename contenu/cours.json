@@ -1,0 +1,24 @@
+{
+  "classes": [
+    {"id": "tsin", "niveau": "TSIN", "nom": "Terminale SIN", "court": "T-SIN"},
+    {"id": "tsi", "niveau": "TSI", "nom": "Terminale SI", "court": "TSI"},
+    {"id": "1si", "niveau": "1SI", "nom": "Première SI", "court": "1SI"}
+  ],
+  "applis": {
+    "simulateur": {"nom": "Simulateur de circuits", "desc": "Câbler et mesurer avec les symboles NF", "url": "/simulateur_falstad_like/"},
+    "moniteur": {"nom": "Moniteur Arduino", "desc": "Voir les valeurs des capteurs en direct", "url": "/isole-x/moniteur-arduino/"},
+    "can": {"nom": "Conversion analogique-numérique", "desc": "Voir une tension devenir un nombre", "url": "/can-simulateur/"},
+    "qcm-lois": {"nom": "QCM Lois de l'électricité", "desc": "Des questions corrigées pour vérifier tes acquis", "url": "/isole-x/qcm/lois-electricite/"},
+    "qcm-pont": {"nom": "QCM Kirchhoff et pont diviseur", "desc": "Des questions corrigées pour aller plus loin", "url": "/isole-x/qcm/kirchhoff-pont-diviseur/"},
+    "isolex": {"nom": "Isole x !", "desc": "S'entraîner à isoler une inconnue", "url": "/isole-x/"},
+    "arrondis": {"nom": "Arrondis ! Jungle", "desc": "Arrondir correctement un résultat", "url": "/isole-x/arrondi/"}
+  },
+  "cours": [
+    {"adresse": "lois-des-circuits", "niveaux": ["TSIN", "TSI"], "question": "Où va le courant ?", "notion": "Les lois des nœuds et des mailles", "intro": "Deux fils se rejoignent : 2 A arrivent par l'un, 3 A par l'autre. Combien d'ampères repartent ?", "applis": ["simulateur", "qcm-lois"]},
+    {"adresse": "les-resistances", "niveaux": ["TOUT"], "question": "Comment régler le courant ?", "notion": "Les résistances et la loi d'Ohm", "intro": "Avec une résistance. Plus sa valeur en ohms (Ω) est grande, moins il passe de courant.", "applis": ["simulateur", "isolex"]},
+    {"adresse": "pont-diviseur", "niveaux": ["TSIN"], "question": "Comment réduire une tension ?", "notion": "Le pont diviseur", "intro": "Ton signal monte à 10 V. L'entrée de ta carte n'en supporte que 5. Deux résistances suffisent.", "applis": ["simulateur", "qcm-pont"]},
+    {"adresse": "potentiometres", "niveaux": ["TOUT"], "question": "Comment lire un bouton rotatif ?", "notion": "Le potentiomètre et Arduino", "intro": "Le bouton de volume d'une enceinte est souvent un potentiomètre. La carte en fait un nombre.", "applis": ["moniteur", "can"]},
+    {"adresse": "led", "niveaux": ["TSIN"], "question": "Comment allumer une LED sans la griller ?", "notion": "La LED et sa résistance", "intro": "Branchée seule sur 5 V, elle laisse passer trop de courant. Il lui faut toujours une résistance en série.", "applis": ["simulateur", "moniteur"]},
+    {"adresse": "exercices-electricite", "niveaux": ["TSIN"], "question": "À toi de jouer", "notion": "Dix exercices, du plus simple au plus complet", "intro": "Essaie sans crainte : une erreur te donne un indice, et la solution après deux essais.", "applis": ["qcm-pont", "arrondis"]}
+  ]
+}

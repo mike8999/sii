@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le pont diviseur</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Comment réduire une tension ?</h1><p>Ton signal monte à 10 V. L'entrée de ta carte n'en supporte que 5. Deux résistances suffisent.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Prévoir la tension de sortie</li><li>Lire un capteur résistif</li></ul>
+<h2 id="chaque-resistance-prend-sa-part">Chaque résistance prend sa part</h2><div data-lab="pont"></div>
+<div class="loi"><b>L'idée</b><p>La plus grosse résistance prend la plus grosse part de la tension. On récupère la part de R<sub>2</sub>.</p></div>
+<p class="eq">U<sub>s</sub> = <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> × U<sub>e</sub></p>
+<h2 id="un-exemple-pas-a-pas">Un exemple pas à pas</h2><p>U<sub>e</sub> = 10 V, R<sub>1</sub> = 3 kΩ, R<sub>2</sub> = 2 kΩ.</p><ol class="et"><li><span>Résistance totale : 3 + 2 = <b>5 kΩ</b></span></li><li><span>Part de R<sub>2</sub> : 2 / 5 = <b>0,4</b></span></li><li><span>Sortie : 0,4 × 10 = <b>4 V</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b><p>Alimenter un moteur avec un pont diviseur. Dès qu'on tire du courant à la sortie, la tension chute. Le pont transmet une information, pas de la puissance.</p></div>
+<h2 id="lire-un-capteur">Lire un capteur</h2><p>La résistance de certains capteurs change avec la lumière ou la température. Place le capteur dans le pont : la carte lit alors une tension qui varie.</p><div class="duo"><p><b>Capteur en bas</b><br>Sa résistance monte, la tension monte.</p><p><b>Capteur en haut</b><br>Sa résistance monte, la tension descend.</p></div>
+<details id="voir-les-courbes"><summary>Voir les courbes</summary><figure data-f="courbe"></figure><p>Ce ne sont pas des droites : doubler R ne double pas la tension.</p></details>
+<div data-quiz="diviseur"></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli><b>Simulateur de circuits</b><span>Câbler et mesurer avec les symboles NF</span></a><a href="/isole-x/qcm/kirchhoff-pont-diviseur/" data-appli><b>QCM Kirchhoff et pont diviseur</b><span>Des questions corrigées pour aller plus loin</span></a></div>
+<nav class="suite"><a href="../les-resistances/">← Comment régler le courant ?</a><a href="../potentiometres/">Comment lire un bouton rotatif ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/site.js"></script>
+</body></html>
