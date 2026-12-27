@@ -1,24 +1,154 @@
 {
-  "classes": [
-    {"id": "tsin", "niveau": "TSIN", "nom": "Terminale SIN", "court": "T-SIN"},
-    {"id": "tsi", "niveau": "TSI", "nom": "Terminale SI", "court": "TSI"},
-    {"id": "1si", "niveau": "1SI", "nom": "Première SI", "court": "1SI"}
-  ],
-  "applis": {
-    "simulateur": {"nom": "Simulateur de circuits", "desc": "Câbler et mesurer avec les symboles NF", "url": "/simulateur_falstad_like/"},
-    "moniteur": {"nom": "Moniteur Arduino", "desc": "Voir les valeurs des capteurs en direct", "url": "/isole-x/moniteur-arduino/"},
-    "can": {"nom": "Conversion analogique-numérique", "desc": "Voir une tension devenir un nombre", "url": "/can-simulateur/"},
-    "qcm-lois": {"nom": "QCM Lois de l'électricité", "desc": "Des questions corrigées pour vérifier tes acquis", "url": "/isole-x/qcm/lois-electricite/"},
-    "qcm-pont": {"nom": "QCM Kirchhoff et pont diviseur", "desc": "Des questions corrigées pour aller plus loin", "url": "/isole-x/qcm/kirchhoff-pont-diviseur/"},
-    "isolex": {"nom": "Isole x !", "desc": "S'entraîner à isoler une inconnue", "url": "/isole-x/"},
-    "arrondis": {"nom": "Arrondis ! Jungle", "desc": "Arrondir correctement un résultat", "url": "/isole-x/arrondi/"}
+ "classes": [
+  {
+   "id": "tsin",
+   "niveau": "TSIN",
+   "nom": "Terminale SIN",
+   "court": "T-SIN"
   },
-  "cours": [
-    {"adresse": "lois-des-circuits", "niveaux": ["TSIN", "TSI"], "question": "Où va le courant ?", "notion": "Les lois des nœuds et des mailles", "intro": "Deux fils se rejoignent : 2 A arrivent par l'un, 3 A par l'autre. Combien d'ampères repartent ?", "applis": ["simulateur", "qcm-lois"]},
-    {"adresse": "les-resistances", "niveaux": ["TOUT"], "question": "Comment régler le courant ?", "notion": "Les résistances et la loi d'Ohm", "intro": "Avec une résistance. Plus sa valeur en ohms (Ω) est grande, moins il passe de courant.", "applis": ["simulateur", "isolex"]},
-    {"adresse": "pont-diviseur", "niveaux": ["TSIN"], "question": "Comment réduire une tension ?", "notion": "Le pont diviseur", "intro": "Ton signal monte à 10 V. L'entrée de ta carte n'en supporte que 5. Deux résistances suffisent.", "applis": ["simulateur", "qcm-pont"]},
-    {"adresse": "potentiometres", "niveaux": ["TOUT"], "question": "Comment lire un bouton rotatif ?", "notion": "Le potentiomètre et Arduino", "intro": "Le bouton de volume d'une enceinte est souvent un potentiomètre. La carte en fait un nombre.", "applis": ["moniteur", "can"]},
-    {"adresse": "led", "niveaux": ["TSIN"], "question": "Comment allumer une LED sans la griller ?", "notion": "La LED et sa résistance", "intro": "Branchée seule sur 5 V, elle laisse passer trop de courant. Il lui faut toujours une résistance en série.", "applis": ["simulateur", "moniteur"]},
-    {"adresse": "exercices-electricite", "niveaux": ["TSIN"], "question": "À toi de jouer", "notion": "Dix exercices, du plus simple au plus complet", "intro": "Essaie sans crainte : une erreur te donne un indice, et la solution après deux essais.", "applis": ["qcm-pont", "arrondis"]}
-  ]
+  {
+   "id": "tsi",
+   "niveau": "TSI",
+   "nom": "Terminale SI",
+   "court": "TSI"
+  },
+  {
+   "id": "1si",
+   "niveau": "1SI",
+   "nom": "Première SI",
+   "court": "1SI"
+  }
+ ],
+ "applis": {
+  "sim-ohm": {
+   "nom": "Simulateur : loi d'Ohm",
+   "desc": "Un circuit prêt à mesurer, avec 3 questions",
+   "url": "/simulateur_falstad_like/#eleve=N4IglgJiBcIPYAsC2IA0IAuYMCcCmMIAMnGAAQQDkA8smiAHZgBueAhgK6ECM+ZAygBUAkgCYAIvQgd8BWAGYADGSRgG9OACMAVngDGWAGYBnQgFk8xmXhxkANmzIY8DY2DgMyeDPcprnrtgAl2ScAB5kmnA4DJYUlByxZDhBbsYYbAx6eF4+zEE4YIZgNvaOdqTxtEhkAKpkALxkAEpkAOtkwgB09HoebgDmsabQANrEmdkAXmVkbkgcDlgeXS14dnisM3Z+DAFuGCFqEGAAjhxBOQAObLY7bEhXABf4SE+4Od6z++6ex2cXa63ew5ZhwOwYN4fHrocRwDiaDYAWj0dgBeBmVjujhSaQyWU+PleVwc0zI3DIAGtAJXAZButlEqFEVOpqDpHDAxjpwIALAB2ZTU1bNdabDGdMgAA7IegQbHOOUMpGMMJA1AYAw2PgsWLi0BlcFl4tqAApmtwAJS5Tpmy1slz4Aacj4zBV2BVc4z6DwQSxsq4crl4MJXaLObaKsCykq2ADC-AAanT4bZcGxsrZ6k1DCbhFbOE42Ii8DIegBddAe5auGCjUCQQinbj0ZxhZyEYR7FwHELSA0yTI+UMyFqNckssgmlwqACCVtg6AwAE8rnJGHAkJp8PR8KHXHJuIzMOCYPJ0IlsGukDOQABfVD1qCwU6iFvB9uwTs-Q7JketJqMsyNKTtO17zi2K5rgwG5bgQ6C7v0cgAKxdDySGLie0BniAF4fiA153g+4BPiApzyG+bZrgAihwmQQKOEDwsWbI7P43bBGQC6YJBjZ6Cg6CyqQYS1iAjEIhs9CWD4JzMJylzcgy9BJLKmQDECpgViACH7oQUkUCwclAopt6aXoYA4HoHIYIQAA8Zm2IYDQADogNwLlOMYzkgIoXSKH5flIe5UZedwPmiO5eiaF5SGKO5VxRS5MXucwODRe5SAYJ5iV4Ei3BuSAAB8TmeGQNnMGQYQhaIAAcZDyKIyiHrVACcABs7mOS5sUgGQADunXeelbBhMwVUuQA9EVJU2b1FVVS1rVkKIog8mQbUdV53WTcVZClTOSBIN4pSVS5y2rW1dVIcy609QN8jpXgm3ucYehPSA23TbYJ0gPIV1rYtv3MvV3VkANIOpS5oV+RNU27TZVxzS5PI8gtZDI7VwMbZDD1vXMr1de5+Ahf5JMwztpWzd9gP-WjKP-Vjg3vbDFOIz9f3A7TGMNQzW3MzNrPUxzTV1dzt1vR9cMDKzwtCzVl3hWLBNM8VNnjfZBX0GwdgVL1eBPgwix2OgevYEWEnQLgHB4OgHiat4IzjOmWCye2AkbqGxiDqY6CHbqGkCWwzgDNEJSEAAQmwXpclQQQbAYhRmYcd5AA",
+   "ordinateur": true
+  },
+  "sim-pont": {
+   "nom": "Simulateur : pont diviseur",
+   "desc": "Un circuit prêt à mesurer, avec 2 questions",
+   "url": "/simulateur_falstad_like/#eleve=N4IglgJiBcIWA3MBnApgVwE4gDQgC5j6aowgAKA9gHb4AE8SaWDqd+q1yYNuI1iVAEN0ZAIwk6AZQAqASQBMAET4QsqUrADMABjoBbMNT6UARgCtUAY0IAzZGQDCQgDZX0L1JjoAHdCjoEAEvMMFswL18hb259DyFCGjoXIXZObiSINmRKTEI2CABydGpfGnpGFAxMADo+KxpuAHNqVAdoAG0QZzcPVAAvOgA1ZDoAXjoAUToAdboAJQU6AHo6AAp5sToAagWFAEo6IQRrKfG6MT0hnAWticu6AGtASuA6VHpF84AWHAB2J+edTwABkhNQrANkqlYvFEqV3skqoMhmsRocIGDRi5CjQmp56ABZNrqZBAkDzVD6HwpCGDT4+SgsMwcATeThITBJACswzepRyeQi61MYFMLh4+AAFgALgCO6DYjkoVMoyDB+FGmCCqBcyH2dQAunh5W04e0OqBIGRZWI+BwAB4cMgydI8UojOhWVzuFza9acYaHWB4fAATx8mn4ytMJD4JAZXE0WhqChDlBcMC0eBKREjQxAAF8cJaoLBZQo7ahHXnXNVWHtPZLKCghQymaYWWA2dQOdzecGCOHIw6nQWjSArF33EQyAAeSfeWxjAA6IDEq-YyBXIB0NR0+-3XI3YCs28uKY3VlM265Og3Pmvq9vG4QmBvG-0GpvqAAtGJ1yAAB8y6lHQs4IHQ9pngoAAcdBaAoehiLBdAAJwAGwbkuq53iAdAAO7YTuH5CPaCBnrhyzAaBs74ZB0FwRh8GIWhmF4URlHUXQYHeFBq4IXoTECXQiEwVh264XQb6rpcB6rlRIHcbOvHbsJonMXoAniThG7SSAXy-Pu8lcWBdF8SAwnCchcFaexEnGYpYFNPRMkoVZblcgo2nESACk0S4pTmWpOg2TBXwiSF3mSRw24jA51CzssC6AXwrguJQ+GoKWXQAOpdqgkwuPofAUtwyD4LkhXFXgADinIlBAVV8KCpg6llABylBZE1eDkJyrVNeOWVEEIYqaMQCp4Li+LmiAQg2Igub1MqDJqrQDh4PoxIkA445ehwTS5BEZAAEJCGgoxFEEng2KEk74EEhZAA",
+   "ordinateur": true
+  },
+  "sim-led": {
+   "nom": "Simulateur : protéger une LED",
+   "desc": "Un circuit prêt à mesurer, avec 3 questions",
+   "url": "/simulateur_falstad_like/#eleve=N4IglgJiBcIDYFMoBoQBcxoE4JiASgJcDOYxaAhgHYDGCABBAwA5YD2aCNGbVjA5AFcqDADIBRACIhUVMADcEFQXgCMOegGUAKgEkATNNQRBOXLAAsAVnoBbMFRkg2AIwBWXDADNieSWFsEKlJeESx6OAp6LBIySloGJnpWDk8wXgFhMSl6CkUaeiz6eQpEU3oqNixbUrJCBAA6JxpeUgBzEV9oAG0QAHkXYgQsRQAvCIYW02o0RmpiCKiJSWi2QTaGPK56fHoAXnp9fQAGekBK4CbUAGFSmkFEcd3mNfCAR0EGSPpl+mI2THo2C2WGI9WSFHCJzsAEFfmsFjYAGr0AAUiK89EAEkT0VTIACc9ERAEpLiArgALf6kYhDcZfEplcKVaq1UEMcSqfSLZJwQQLFI0ckMFHKAC0TBpfKJ9AQsxwtmYkTodKiMWp8TopPwCAVSoQKu+OXY6xYEMKIkNKxcZQY0Ho70mrUonFGovk8PoAH4QABdVAO8jpYIwbqgSB4V6qJycAAenDwiNKCHKNFu9zBSV2KKC52lsFQaAAnsxzCBKrYXDgnDhnsFzKorFYC2w4DAmyBhJhS2cQABfZBhqCwV76aMIOOlxOMipVGpwOrszn0QVUsC26PF0uvGi2ZqUsAxkMgTmnHuoBunpyqAAcl9QR0vfpANdapZvl-7g4jAGYxxO8NC+Tcj81rJggyATMuLwzPQ+boJuEY7nu-yHj0IDKG0gRUPGxgBA4HxOBagrUBs4K+E+L51ngEB4VQBG9k+NBgFgdyYHgAA8THhF4ewADrHvxgLEHxIDHA0xwSRJViCWANAiaoYn6IJNAuCJVjHIJzCqfx6mCfIWBqYJthoMJOkIKKqiqPxAB8vF8PQ7HyPQMbyfo170N+UKcu5eIAGyCTx-EaSA9AAO6BaJRkUDG8iGSAAD0tn2exoXOa5Pm+TieJcn5AUicFiV2fQDnQrYgScOELn8ao2X0H5hzXhleX8d+RkIPlgnEHJQX8YVyWVSJbkZR514WHV-khRFwXRINJy9UlxXsT8VUgN+o3jSNY2edNU1GWwInLKKxobMpBnVcpbQdSFKlXXYLjdaJ4lWQlC0OalK1rVtXluR5c2TVdfWLW0aXVT9204mDVhKf9PUvUVDlwHwH3rfVFgWE1MORSFnAiYm812ex8VcdZTilHAbChUgMB0XAcCoEgmAUKBMDYB8qC8G0iAmUeFDcAoXbNGwCpsMQMy+KggTEKYCDkagqacG0VRrngABCFBDAsED8IQiDcFgsmYIQfZAA",
+   "ordinateur": true
+  },
+  "moniteur": {
+   "nom": "Moniteur Arduino",
+   "desc": "Voir les valeurs des capteurs en direct",
+   "url": "/isole-x/moniteur-arduino/",
+   "ordinateur": true
+  },
+  "can": {
+   "nom": "Conversion analogique-numérique",
+   "desc": "Voir une tension devenir un nombre",
+   "url": "/can-simulateur/"
+  },
+  "qcm-lois": {
+   "nom": "QCM Lois de l'électricité",
+   "desc": "Des questions corrigées pour vérifier tes acquis",
+   "url": "/isole-x/qcm/lois-electricite/"
+  },
+  "qcm-pont": {
+   "nom": "QCM Kirchhoff et pont diviseur",
+   "desc": "Des questions corrigées pour aller plus loin",
+   "url": "/isole-x/qcm/kirchhoff-pont-diviseur/"
+  },
+  "isolex": {
+   "nom": "Isole x !",
+   "desc": "S'entraîner à isoler une inconnue",
+   "url": "/isole-x/"
+  },
+  "arrondis": {
+   "nom": "Arrondis ! Jungle",
+   "desc": "Arrondir correctement un résultat",
+   "url": "/isole-x/arrondi/"
+  }
+ },
+ "cours": [
+  {
+   "adresse": "lois-des-circuits",
+   "niveaux": [
+    "TSIN",
+    "TSI"
+   ],
+   "question": "Où va le courant ?",
+   "notion": "Les lois des nœuds et des mailles",
+   "intro": "Deux fils se rejoignent : 2 A arrivent par l'un, 3 A par l'autre. Combien d'ampères repartent ?",
+   "applis": [
+    "qcm-lois",
+    "isolex"
+   ]
+  },
+  {
+   "adresse": "les-resistances",
+   "niveaux": [
+    "TOUT"
+   ],
+   "question": "Comment régler le courant ?",
+   "notion": "Les résistances et la loi d'Ohm",
+   "intro": "Avec une résistance. Plus sa valeur en ohms (Ω) est grande, moins il passe de courant.",
+   "applis": [
+    "sim-ohm",
+    "isolex"
+   ]
+  },
+  {
+   "adresse": "pont-diviseur",
+   "niveaux": [
+    "TSIN"
+   ],
+   "question": "Comment réduire une tension ?",
+   "notion": "Le pont diviseur",
+   "intro": "Ton signal monte à 10 V. L'entrée de ta carte n'en supporte que 5. Deux résistances suffisent.",
+   "applis": [
+    "sim-pont",
+    "qcm-pont"
+   ]
+  },
+  {
+   "adresse": "potentiometres",
+   "niveaux": [
+    "TOUT"
+   ],
+   "question": "Comment lire un bouton rotatif ?",
+   "notion": "Le potentiomètre et Arduino",
+   "intro": "Le bouton de volume d'une enceinte est souvent un potentiomètre. La carte en fait un nombre.",
+   "applis": [
+    "moniteur",
+    "can"
+   ]
+  },
+  {
+   "adresse": "led",
+   "niveaux": [
+    "TSIN"
+   ],
+   "question": "Comment allumer une LED sans la griller ?",
+   "notion": "La LED et sa résistance",
+   "intro": "Branchée seule sur 5 V, elle laisse passer trop de courant. Il lui faut toujours une résistance en série.",
+   "applis": [
+    "sim-led",
+    "moniteur"
+   ]
+  },
+  {
+   "adresse": "exercices-electricite",
+   "niveaux": [
+    "TSIN"
+   ],
+   "question": "À toi de jouer",
+   "notion": "Dix exercices, du plus simple au plus complet",
+   "intro": "Essaie sans crainte : une erreur te donne un indice, et la solution après deux essais.",
+   "applis": [
+    "qcm-pont",
+    "arrondis"
+   ]
+  }
+ ]
 }

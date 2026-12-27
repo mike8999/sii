@@ -55,3 +55,4 @@ footer{background:var(--ink);color:#fff}footer .in{padding-block:24px}footer p{m
 .cadre:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0;width:100%;margin:0}.cadre:fullscreen iframe{flex:1;height:auto}
 @media(max-width:760px){.cadre{position:fixed;inset:0;z-index:20;width:auto;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}.cadre iframe{flex:1;height:auto}.cadre .ple{display:none}html.appli body{overflow:hidden}}
 .classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:26px 0 60px}.classes a{background:var(--elec);border-radius:16px;padding:24px;text-decoration:none}.classes a:hover{outline:3px solid var(--ink)}.classes b{display:block;font-size:26px}
+@media(max-width:760px){.apps a[data-ordi]::after{content:"À faire sur ordinateur"}}

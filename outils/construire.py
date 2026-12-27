@@ -35,7 +35,7 @@ def page(chemin, titre, corps, prof, classe="", accueil=None):
 
 def applis(ids):
     return '<div class="apps">' + "".join(
-        f'<a href="{h(a["url"])}" data-appli><b>{h(a["nom"])}</b><span>{h(a["desc"])}</span></a>'
+        f'<a href="{h(a["url"])}" data-appli{' data-ordi' if a.get('ordinateur') else ''}><b>{h(a["nom"])}</b><span>{h(a["desc"])}</span></a>'
         for a in (B["applis"][i] for i in ids)) + "</div>"
 
 class Texte(HTMLParser):
