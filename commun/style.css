@@ -58,3 +58,4 @@ footer{background:var(--ink);color:#fff}footer .in{padding-block:24px}footer p{m
 @media(max-width:760px){.apps a[data-ordi]::after{content:"À faire sur ordinateur"}}
 .theme h2{display:inline-block;background:var(--theme);padding:8px 16px;border-radius:10px 10px 0 0;margin-bottom:0}.theme .chaps{margin-bottom:0}
 figure img{display:block;max-width:100%;height:auto;margin:auto;border-radius:8px}.quiz .avis:empty{display:none}.loi ul,.loi ol{margin-bottom:0}.corps>h2:first-child{margin-top:26px}
+.labo label+label{margin-top:6px}
