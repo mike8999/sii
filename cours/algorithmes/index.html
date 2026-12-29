@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les algorithmes et les boucles</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment faire répéter une tâche à une machine ?</h1><p>« Tant qu'il reste de la vaisselle, lave une assiette. » Voilà un algorithme.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Choisir la bonne boucle</li><li>Lire un organigramme</li></ul>
+<h2 id="compare-deux-boucles">Compare deux boucles</h2>
+<div data-lab="boucle"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li><b>Tant que</b> teste avant d'agir : la tâche peut ne jamais être faite</li><li><b>Répéter jusqu'à</b> agit puis teste : la tâche est faite au moins une fois</li></ul></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier de faire changer la condition. La boucle ne s'arrête jamais et la machine reste bloquée.</p></div>
+<h2 id="les-trois-briques">Les trois briques</h2>
+<ol class="et"><li><span><b>La suite</b> : une action après l'autre</span></li><li><span><b>Le choix</b> : si… alors… sinon</span></li><li><span><b>La boucle</b> : on recommence</span></li></ol>
+<details id="lire-un-organigramme"><summary>Lire un organigramme</summary><ul><li><b>Ovale</b> : début ou fin</li><li><b>Rectangle</b> : une action</li><li><b>Parallélogramme</b> : lire une entrée ou commander une sortie</li><li><b>Losange</b> : une question, deux réponses</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Un distributeur demande ton code, puis recommence s&#x27;il est faux. Quelle boucle ?&quot;, 1, [[&quot;Tant que&quot;, &quot;Il testerait un code avant même de l&#x27;avoir demandé.&quot;], [&quot;Répéter jusqu&#x27;à&quot;, &quot;Oui. Il faut demander le code au moins une fois.&quot;], [&quot;Aucune&quot;, &quot;S&#x27;il recommence, il y a forcément une boucle.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/python-bases/" data-appli><b>QCM Python</b><span>Variables, conditions et boucles</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite" data-suite="{&quot;i2d&quot;: &quot;&lt;a href=\&quot;../microcontroleur/\&quot;&gt;← Que cache la puce noire au milieu de la carte ?&lt;/a&gt;&lt;a href=\&quot;../diagramme-etats/\&quot;&gt;Comment la lumière du couloir s&#x27;éteint-elle toute seule ? →&lt;/a&gt;&quot;}"><a href="../microcontroleur/">← Que cache la puce noire au milieu de la carte ?</a><a href="../diagramme-etats/">Comment la lumière du couloir s'éteint-elle toute seule ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

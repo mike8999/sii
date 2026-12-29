@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Du capteur à la tension</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment une carte voit-elle la lumière ?</h1><p>Une photorésistance change de résistance avec la lumière. Mais une carte ne lit que des tensions.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Transformer une résistance en tension</li><li>Prévoir le sens de variation</li></ul>
+<h2 id="allume-et-eteins-la-piece">Allume et éteins la pièce</h2>
+<p>La photorésistance est en haut, une résistance de 10 kΩ est en bas.</p>
+<div data-lab="ldr"></div>
+<div class="loi"><b>L'idée</b>
+<p>Capteur et résistance forment un pont diviseur. Quand le capteur change, la tension du milieu change aussi.</p></div>
+<h2 id="un-exemple">Un exemple</h2>
+<p>Le capteur vaut 5 kΩ, sous 5 V.</p>
+<ol class="et"><li><span>Résistance totale : 5 + 10 = <b>15 kΩ</b></span></li><li><span>Part du bas : 10 / 15 = <b>0,67</b></span></li><li><span>Tension lue : 0,67 × 5 = <b>3,3 V</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Brancher le capteur seul sur l'entrée. Sans deuxième résistance, il n'y a pas de partage : la carte ne voit rien changer.</p></div>
+<details id="la-chaine-d-acquisition"><summary>La chaîne d'acquisition</summary><p>Grandeur physique → capteur → tension → nombre → décision.</p></details>
+<div data-quiz="notion" data-q='[&quot;Tu échanges le capteur et la résistance. Que fait la tension quand la lumière augmente ?&quot;, 1, [[&quot;Elle monte encore&quot;, &quot;Le capteur est maintenant en bas : c&#x27;est sa part que l&#x27;on mesure.&quot;], [&quot;Elle descend&quot;, &quot;Oui. Sa résistance baisse, donc sa part aussi.&quot;], [&quot;Elle ne change plus&quot;, &quot;Le pont existe toujours, seul le sens change.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/kirchhoff-pont-diviseur/" data-appli><b>QCM Kirchhoff et pont diviseur</b><span>Des questions corrigées pour aller plus loin</span></a><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../conversion/\&quot;&gt;Combien de nombres pour bien décrire une tension ? →&lt;/a&gt;&quot;}"><a href="../unites/">← Comment éviter une erreur d'un facteur 1 000 ?</a><a href="../conversion/">Combien de nombres pour bien décrire une tension ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

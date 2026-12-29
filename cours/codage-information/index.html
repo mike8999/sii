@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analogique, numérique, logique</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment un thermostat comprend-il la température ?</h1><p>Il fait 18,3 °C. Le thermostat doit en faire un nombre, puis une simple décision : chauffer ou pas.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Reconnaître les trois sortes d'information</li><li>Suivre une information dans un système</li></ul>
+<h2 id="fais-varier-la-temperature">Fais varier la température</h2>
+<div data-lab="thermostat"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li><b>Analogique</b> : toutes les valeurs sont possibles</li><li><b>Numérique</b> : un nombre, écrit avec des 0 et des 1</li><li><b>Logique</b> : seulement deux états, oui ou non</li></ul></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Confondre numérique et logique. Un nombre de 8 bits peut prendre 256 valeurs. Une information logique n'en a que 2.</p></div>
+<h2 id="avec-n-bits-combien-de-valeurs">Avec n bits, combien de valeurs ?</h2>
+<p>On double à chaque bit : 1 bit donne 2 valeurs, 2 bits en donnent 4, 8 bits en donnent <b>256</b>.</p>
+<details id="pourquoi-l-hexadecimal"><summary>Pourquoi l'hexadécimal ?</summary><p>Il écrit 4 bits avec un seul symbole. 1100 0101 devient <b>C5</b> : plus court, et moins d'erreurs de recopie.</p></details>
+<div data-quiz="notion" data-q='[&quot;Un détecteur de porte dit « ouverte » ou « fermée ». Quelle information donne-t-il ?&quot;, 1, [[&quot;Analogique&quot;, &quot;Il faudrait une infinité de positions possibles.&quot;], [&quot;Logique&quot;, &quot;Oui. Deux états, et rien entre les deux.&quot;], [&quot;Numérique sur 8 bits&quot;, &quot;8 bits donnent 256 valeurs. Ici, 2 suffisent.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/can-simulateur/" data-appli><b>Conversion analogique-numérique</b><span>Voir une tension devenir un nombre</span></a><a href="/isole-x/qcm/can-numeration/" data-appli><b>QCM CAN et numération</b><span>Binaire, quantum et codes : 41 questions corrigées</span></a></div>
+<nav class="suite" data-suite="{&quot;i2d&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../logique-combinatoire/\&quot;&gt;Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ? →&lt;/a&gt;&quot;}"><a href="../numeration/">← Comment compter avec seulement 0 et 1 ?</a><a href="../logique-combinatoire/">Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

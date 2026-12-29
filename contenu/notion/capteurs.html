@@ -1,0 +1,13 @@
+<ul class="but"><li>Transformer une résistance en tension</li><li>Prévoir le sens de variation</li></ul>
+<h2>Allume et éteins la pièce</h2>
+<p>La photorésistance est en haut, une résistance de 10 kΩ est en bas.</p>
+<div data-lab="ldr"></div>
+<div class="loi"><b>L'idée</b>
+<p>Capteur et résistance forment un pont diviseur. Quand le capteur change, la tension du milieu change aussi.</p></div>
+<h2>Un exemple</h2>
+<p>Le capteur vaut 5 kΩ, sous 5 V.</p>
+<ol class="et"><li><span>Résistance totale : 5 + 10 = <b>15 kΩ</b></span></li><li><span>Part du bas : 10 / 15 = <b>0,67</b></span></li><li><span>Tension lue : 0,67 × 5 = <b>3,3 V</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Brancher le capteur seul sur l'entrée. Sans deuxième résistance, il n'y a pas de partage : la carte ne voit rien changer.</p></div>
+<details><summary>La chaîne d'acquisition</summary><p>Grandeur physique → capteur → tension → nombre → décision.</p></details>
+<div data-quiz="notion" data-q='[&quot;Tu échanges le capteur et la résistance. Que fait la tension quand la lumière augmente ?&quot;, 1, [[&quot;Elle monte encore&quot;, &quot;Le capteur est maintenant en bas : c&#x27;est sa part que l&#x27;on mesure.&quot;], [&quot;Elle descend&quot;, &quot;Oui. Sa résistance baisse, donc sa part aussi.&quot;], [&quot;Elle ne change plus&quot;, &quot;Le pont existe toujours, seul le sens change.&quot;]]]'></div>

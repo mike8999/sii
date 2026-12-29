@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La bobine et la diode de roue libre</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--elec)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Pourquoi couper un moteur peut-il tuer un transistor ?</h1><p>Un moteur, un relais, un électroaimant : tous contiennent une bobine. Et une bobine déteste qu'on coupe son courant.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Expliquer la surtension</li><li>Placer la diode de protection</li></ul>
+<h2 id="coupe-le-courant-et-regarde">Coupe le courant et regarde</h2>
+<div data-lab="bobine"></div>
+<div class="loi"><b>L'idée</b>
+<p>Dans une bobine, le courant ne peut pas s'arrêter d'un coup. Sans chemin pour finir sa course, il crée une tension énorme.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Monter la diode à l'endroit : elle met l'alimentation en court-circuit. La cathode, côté bague, va <b>vers le +</b>.</p></div>
+<details id="le-courant-met-du-temps-a-s-etablir"><summary>Le courant met du temps à s'établir</summary><p>τ = L / R. Avec L = 0,5 H et R = 100 Ω, τ = 5 ms. Le courant est établi après 5 τ, soit 25 ms.</p></details>
+<details id="ou-trouve-t-on-des-bobines"><summary>Où trouve-t-on des bobines ?</summary><p>Relais, électrovannes, moteurs, transformateurs, chargeurs sans fil.</p></details>
+<div data-quiz="notion" data-q='[&quot;Quand la diode de roue libre sert-elle ?&quot;, 1, [[&quot;Quand le moteur tourne&quot;, &quot;Pendant la marche, elle est bloquée et ne fait rien.&quot;], [&quot;Juste au moment où on coupe&quot;, &quot;Oui. Elle offre un chemin au courant de la bobine.&quot;], [&quot;Au démarrage&quot;, &quot;Au démarrage, le courant monte doucement : pas de surtension.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../condensateurs/\&quot;&gt;← Pourquoi un voyant reste-t-il allumé après la coupure ?&lt;/a&gt;&lt;a href=\&quot;../relais/\&quot;&gt;Comment une carte de 5 V allume-t-elle une lampe de 24 V ? →&lt;/a&gt;&quot;}"><a href="../condensateurs/">← Pourquoi un voyant reste-t-il allumé après la coupure ?</a><a href="../relais/">Comment une carte de 5 V allume-t-elle une lampe de 24 V ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les variables et les conditions</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment un programme prend-il une décision ?</h1><p>S'il fait trop chaud, le ventilateur démarre. Sinon, il s'arrête. En code, c'est presque la même phrase.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Écrire une condition</li><li>Choisir le type d'une variable</li></ul>
+<h2 id="change-la-temperature">Change la température</h2>
+<div data-lab="condition"></div>
+<div class="loi"><b>L'idée</b>
+<p><code>if</code> pose une question. Si la réponse est oui, le premier bloc est exécuté. Sinon, c'est le bloc <code>else</code>.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p><code>=</code> range une valeur, <code>==</code> compare. Avec <code>if (x = 5)</code>, le programme compile, mais la condition est toujours vraie.</p></div>
+<h2 id="quel-type-choisir">Quel type choisir ?</h2>
+<table><tr><th>Type</th><th>Pour ranger</th><th>Exemple</th></tr><tr><td><code>int</code></td><td>un nombre entier</td><td><code>int compteur = 0;</code></td></tr><tr><td><code>float</code></td><td>un nombre à virgule</td><td><code>float tension = 4.75;</code></td></tr><tr><td><code>bool</code></td><td>vrai ou faux</td><td><code>bool actif = true;</code></td></tr></table>
+<details id="deux-conditions-a-la-fois"><summary>Deux conditions à la fois</summary><ul><li><code>&amp;&amp;</code> : les deux doivent être vraies</li><li><code>||</code> : une seule suffit</li><li><code>!</code> : inverse la réponse</li></ul></details>
+<details id="la-division-qui-perd-ses-decimales"><summary>La division qui perd ses décimales</summary><p><code>10 / 3</code> donne <b>3</b> avec des <code>int</code>. Écris <code>10.0 / 3.0</code> et range le résultat dans un <code>float</code>.</p></details>
+<div data-quiz="notion" data-q='[&quot;temp vaut 30. Que répond le test (temp &amp;gt; 30) ?&quot;, 1, [[&quot;vrai&quot;, &quot;30 n&#x27;est pas plus grand que 30. Il faudrait écrire &amp;gt;=.&quot;], [&quot;faux&quot;, &quot;Oui. 30 est égal à 30, pas supérieur.&quot;], [&quot;une erreur&quot;, &quot;Le test est correct : il répond seulement « faux ».&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a><a href="/isole-x/qcm/python-bases/" data-appli><b>QCM Python</b><span>Variables, conditions et boucles</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../carte-arduino/\&quot;&gt;← Sur quelle broche brancher ton composant ?&lt;/a&gt;&lt;a href=\&quot;../ecrire-du-code/\&quot;&gt;Pourquoi ton programme refuse-t-il de compiler ? →&lt;/a&gt;&quot;}"><a href="../carte-arduino/">← Sur quelle broche brancher ton composant ?</a><a href="../ecrire-du-code/">Pourquoi ton programme refuse-t-il de compiler ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

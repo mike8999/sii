@@ -1,0 +1,14 @@
+<ul class="but"><li>Calculer la taille d'une marche</li><li>Trouver le nombre obtenu</li></ul>
+<h2>Ajoute des bits</h2>
+<div data-lab="cna"></div>
+<div class="loi"><b>L'idée</b>
+<p>La marche s'appelle le <b>quantum</b> q. Un bit de plus, et les marches sont deux fois plus petites.</p></div>
+<p class="eq">q = <span class="fr"><span>V<sub>ref</sub></span><span>2<sup>n</sup></span></span></p>
+<h2>Un exemple</h2>
+<p>Convertisseur de 8 bits, V<sub>ref</sub> = 5 V, entrée à 2 V.</p>
+<ol class="et"><li><span>Nombre de marches : 2⁸ = <b>256</b></span></li><li><span>Quantum : 5 / 256 = <b>0,01953 V</b></span></li><li><span>Nombre : 2 / 0,01953 = 102,4, donc <b>102</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Croire que 8 bits montent à 256. On compte à partir de 0 : le plus grand nombre est <b>255</b>.</p></div>
+<details><summary>À quelle vitesse mesurer ?</summary><p>Il faut mesurer au moins <b>deux fois plus vite</b> que la plus haute fréquence du signal. C'est la règle de Shannon. Une voix au téléphone, jusqu'à 4 kHz, demande 8 000 mesures par seconde.</p></details>
+<details><summary>Et dans l'autre sens ?</summary><p>Un CNA transforme un nombre en tension : V<sub>s</sub> = N × q. C'est lui qui fait sonner ton casque.</p></details>
+<div data-quiz="notion" data-q='[&quot;Tu passes de 8 à 10 bits. Les marches sont…&quot;, 1, [[&quot;2 fois plus petites&quot;, &quot;Ce serait vrai pour un seul bit de plus.&quot;], [&quot;4 fois plus petites&quot;, &quot;Oui. Deux bits de plus : 2 × 2 = 4.&quot;], [&quot;plus grandes&quot;, &quot;Plus de bits, c&#x27;est plus de marches, donc des marches plus petites.&quot;]]]'></div>

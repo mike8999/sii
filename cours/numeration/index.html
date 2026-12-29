@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le binaire et l&#x27;hexadécimal</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment compter avec seulement 0 et 1 ?</h1><p>Une puce ne connaît que deux états. Avec 8 bits, elle compte pourtant jusqu'à 255.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Passer du décimal au binaire</li><li>Lire un nombre hexadécimal</li></ul>
+<h2 id="allume-les-bits">Allume les bits</h2>
+<div data-lab="bits"></div>
+<div class="loi"><b>L'idée</b>
+<p>Chaque bit a un poids, le double de son voisin de droite : 1, 2, 4, 8, 16… On additionne les poids des bits à 1.</p></div>
+<h2 id="convertir-26-en-binaire">Convertir 26 en binaire</h2>
+<p>On divise par 2 et on garde les restes.</p>
+<ol class="et"><li><span>26 / 2 = 13, reste <b>0</b></span></li><li><span>13 / 2 = 6, reste <b>1</b></span></li><li><span>6 / 2 = 3, reste <b>0</b></span></li><li><span>3 / 2 = 1, reste <b>1</b></span></li><li><span>1 / 2 = 0, reste <b>1</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Lire les restes dans le mauvais sens. On part du <b>dernier</b> : 26 s'écrit 11010.</p></div>
+<details id="l-hexadecimal-un-raccourci"><summary>L'hexadécimal, un raccourci</summary><p>Un symbole remplace 4 bits. Après 9, on continue avec A (10), B (11), jusqu'à F (15). Exemple : 0001 1010 s'écrit <b>1A</b>.</p></details>
+<details id="bit-octet-msb-lsb"><summary>Bit, octet, MSB, LSB</summary><ul><li><b>Octet</b> : 8 bits, donc 256 valeurs, de 0 à 255</li><li><b>MSB</b> : le bit de gauche, qui pèse le plus lourd</li><li><b>LSB</b> : le bit de droite, qui vaut 1</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Que vaut 101 en binaire ?&quot;, 2, [[&quot;101&quot;, &quot;101, c&#x27;est en décimal. Ici, les poids sont 4, 2 et 1.&quot;], [&quot;3&quot;, &quot;Tu as compté comme 11. Regarde le poids du bit de gauche.&quot;], [&quot;5&quot;, &quot;Oui. 4 + 0 + 1 = 5.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/can-numeration/" data-appli><b>QCM CAN et numération</b><span>Binaire, quantum et codes : 41 questions corrigées</span></a><a href="/can-simulateur/" data-appli><b>Conversion analogique-numérique</b><span>Voir une tension devenir un nombre</span></a></div>
+<nav class="suite" data-suite="{&quot;1si&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../../1si/\&quot; data-retour&gt;Retour aux chapitres&lt;/a&gt;&quot;}"><a href="../ecrire-du-code/">← Pourquoi ton programme refuse-t-il de compiler ?</a><a href="../codage-information/">Comment un thermostat comprend-il la température ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L&#x27;amplificateur (ALI)</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment grossir le signal trop faible d'un capteur ?</h1><p>Un micro donne quelques millivolts. Il en faut des centaines de fois plus pour que la carte l'entende.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Calculer un gain</li><li>Repérer une saturation</li></ul>
+<h2 id="regle-l-amplification">Règle l'amplification</h2>
+<p>R<sub>1</sub> = 10 kΩ, alimentation ± 12 V.</p>
+<div data-lab="ali"></div>
+<div class="loi"><b>L'idée</b>
+<p>Deux résistances fixent le gain G. La sortie vaut G fois l'entrée.</p></div>
+<p class="eq">V<sub>s</sub> = (1 + <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>) × V<sub>e</sub></p>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier la limite. La sortie ne dépasse jamais l'alimentation : au-delà, le signal est coupé net. C'est la <b>saturation</b>.</p></div>
+<h2 id="amplificateur-ou-comparateur">Amplificateur ou comparateur ?</h2>
+<p>Regarde la sortie. Revient-elle sur l'entrée <b>−</b> ? Oui : il amplifie. Non : il compare.</p>
+<details id="pourquoi-ce-calcul-marche-t-il"><summary>Pourquoi ce calcul marche-t-il ?</summary><ul><li>Aucun courant n'entre dans les deux entrées</li><li>Quand il amplifie, les deux entrées sont à la même tension</li></ul></details>
+<details id="le-montage-suiveur"><summary>Le montage suiveur</summary><p>La sortie est reliée directement à l'entrée −. Le gain vaut 1 : même tension, mais le capteur n'a plus à fournir de courant.</p></details>
+<details id="bien-choisir-son-ali"><summary>Bien choisir son ALI</summary><p>Le <b>LM358</b> contient 2 ALI et marche en 0 / 5 V. Attention, sa sortie s'arrête environ 1,5 V sous l'alimentation.</p></details>
+<div data-quiz="notion" data-q='[&quot;R&lt;sub&gt;1&lt;/sub&gt; = 1 kΩ et R&lt;sub&gt;2&lt;/sub&gt; = 4 kΩ. Quel est le gain ?&quot;, 1, [[&quot;4&quot;, &quot;Tu as oublié le « 1 + » de la formule.&quot;], [&quot;5&quot;, &quot;Oui. 1 + 4 / 1 = 5.&quot;], [&quot;0,25&quot;, &quot;Tu as inversé les deux résistances.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../unites/\&quot;&gt;← Comment éviter une erreur d&#x27;un facteur 1 000 ?&lt;/a&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;, &quot;tsi&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../pont-wheatstone/\&quot;&gt;Comment une balance sent-elle quelques grammes ? →&lt;/a&gt;&quot;, &quot;1si&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;, &quot;tee&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;, &quot;2i2d&quot;: &quot;&lt;a href=\&quot;../conversion/\&quot;&gt;← Combien de nombres pour bien décrire une tension ?&lt;/a&gt;&lt;a href=\&quot;../comparateur/\&quot;&gt;Comment une veilleuse sait-elle qu&#x27;il fait nuit ? →&lt;/a&gt;&quot;, &quot;i2d&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;}"><a href="../conversion/">← Combien de nombres pour bien décrire une tension ?</a><a href="../comparateur/">Comment une veilleuse sait-elle qu'il fait nuit ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

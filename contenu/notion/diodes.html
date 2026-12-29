@@ -1,0 +1,13 @@
+<ul class="but"><li>Repérer le sens d'une diode</li><li>Calculer le courant qui passe</li></ul>
+<h2>Un sens unique pour le courant</h2>
+<div data-lab="diode"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le courant passe de l'anode vers la cathode, repérée par une bague. Dans l'autre sens, il est bloqué.</p></div>
+<h2>Le calcul en deux étapes</h2>
+<p>Pile de 9 V, diode au silicium, résistance de 1 kΩ.</p>
+<ol class="et"><li><span>Tension pour la résistance : 9 − 0,7 = <b>8,3 V</b></span></li><li><span>Loi d'Ohm : 8,3 / 1 000 = <b>8,3 mA</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier les 0,7 V que garde la diode. Sous 9 V l'erreur est petite. Sous 3 V, elle devient énorme.</p></div>
+<details><summary>À quoi sert une diode ?</summary><ul><li><b>Protéger</b> contre une pile à l'envers</li><li><b>Redresser</b> : ne garder que la partie positive d'une tension alternative</li><li><b>Roue libre</b> : protéger un transistor quand on coupe un moteur ou un relais</li></ul></details>
+<details><summary>La diode Zener</summary><p>Elle se branche à l'envers et garde une tension presque constante, par exemple 5,1 V. Il lui faut toujours une résistance en série, sinon elle brûle.</p></details>
+<div data-quiz="notion" data-q='[&quot;La pile est à l&#x27;envers. Combien de courant traverse la diode ?&quot;, 0, [[&quot;Presque rien&quot;, &quot;Oui. La diode est bloquée, le montage est protégé.&quot;], [&quot;Autant que dans le bon sens&quot;, &quot;Ce serait le cas avec un simple fil.&quot;], [&quot;0,7 A&quot;, &quot;0,7, c&#x27;est une tension en volts : celle d&#x27;une diode passante.&quot;]]]'></div>

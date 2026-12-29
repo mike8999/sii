@@ -1,0 +1,554 @@
+[
+ {
+  "adresse": "carte-arduino",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "ard",
+  "ordre": 10,
+  "question": "Sur quelle broche brancher ton composant ?",
+  "notion": "La carte Arduino Uno",
+  "intro": "Un bouton, une LED, un capteur de lumière : ils ne vont pas tous au même endroit.",
+  "applis": [
+   "moniteur",
+   "sim"
+  ]
+ },
+ {
+  "adresse": "formes-energie",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 10,
+  "question": "Où part l'énergie d'un appareil qui chauffe ?",
+  "notion": "Les formes d'énergie",
+  "intro": "Un ventilateur brasse l'air, mais son moteur tiédit. Toute l'énergie est là, juste pas où tu la veux.",
+  "applis": [
+   "qcm-energie",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "unites",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "sig",
+  "ordre": 10,
+  "question": "Comment éviter une erreur d'un facteur 1 000 ?",
+  "notion": "Les unités et les préfixes",
+  "intro": "5 mA ou 5 A ? Une seule lettre change, et le composant brûle.",
+  "applis": [
+   "arrondis",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "capteurs",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "sig",
+  "ordre": 20,
+  "question": "Comment une carte voit-elle la lumière ?",
+  "notion": "Du capteur à la tension",
+  "intro": "Une photorésistance change de résistance avec la lumière. Mais une carte ne lit que des tensions.",
+  "applis": [
+   "qcm-pont",
+   "moniteur"
+  ]
+ },
+ {
+  "adresse": "energie-electrique",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 20,
+  "question": "Combien consomme vraiment un appareil ?",
+  "notion": "Puissance et énergie électriques",
+  "intro": "Une box allumée toute l'année peut consommer plus qu'un four utilisé le dimanche.",
+  "applis": [
+   "qcm-sinus",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "langage-arduino",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "ard",
+  "ordre": 20,
+  "question": "Comment un programme prend-il une décision ?",
+  "notion": "Les variables et les conditions",
+  "intro": "S'il fait trop chaud, le ventilateur démarre. Sinon, il s'arrête. En code, c'est presque la même phrase.",
+  "applis": [
+   "moniteur",
+   "qcm-python"
+  ]
+ },
+ {
+  "adresse": "co2-electricite",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 30,
+  "question": "Quelle électricité émet le moins de CO₂ ?",
+  "notion": "Comparer les sources d'électricité",
+  "intro": "Une éolienne ne fume pas. Mais il a fallu la fabriquer, la transporter et l'installer.",
+  "applis": [
+   "qcm-energie",
+   "ombrage"
+  ]
+ },
+ {
+  "adresse": "conversion",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "sig",
+  "ordre": 30,
+  "question": "Combien de nombres pour bien décrire une tension ?",
+  "notion": "La conversion analogique-numérique",
+  "intro": "Une tension varie en douceur. Un nombre avance par marches. Plus elles sont petites, mieux c'est.",
+  "applis": [
+   "can",
+   "qcm-can"
+  ]
+ },
+ {
+  "adresse": "ecrire-du-code",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "ard",
+  "ordre": 30,
+  "question": "Pourquoi ton programme refuse-t-il de compiler ?",
+  "notion": "Les règles d'écriture du code",
+  "intro": "Une majuscule de trop, un point-virgule oublié, et plus rien ne marche. Apprends à repérer le coupable.",
+  "applis": [
+   "moniteur",
+   "qcm-python"
+  ]
+ },
+ {
+  "adresse": "ali",
+  "niveaux": [
+   "TOUT"
+  ],
+  "theme": "sig",
+  "ordre": 40,
+  "question": "Comment grossir le signal trop faible d'un capteur ?",
+  "notion": "L'amplificateur (ALI)",
+  "intro": "Un micro donne quelques millivolts. Il en faut des centaines de fois plus pour que la carte l'entende.",
+  "applis": [
+   "sim",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "energie-thermique",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 40,
+  "question": "Combien d'énergie pour l'eau des pâtes ?",
+  "notion": "L'énergie thermique",
+  "intro": "Plus il y a d'eau, plus c'est long. Et si elle part déjà tiède, c'est plus court.",
+  "applis": [
+   "isolex",
+   "qcm-energie"
+  ]
+ },
+ {
+  "adresse": "numeration",
+  "niveaux": [
+   "1SI"
+  ],
+  "theme": "ard",
+  "ordre": 40,
+  "question": "Comment compter avec seulement 0 et 1 ?",
+  "notion": "Le binaire et l'hexadécimal",
+  "intro": "Une puce ne connaît que deux états. Avec 8 bits, elle compte pourtant jusqu'à 255.",
+  "applis": [
+   "qcm-can",
+   "can"
+  ]
+ },
+ {
+  "adresse": "codage-information",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "ard",
+  "ordre": 50,
+  "question": "Comment un thermostat comprend-il la température ?",
+  "notion": "Analogique, numérique, logique",
+  "intro": "Il fait 18,3 °C. Le thermostat doit en faire un nombre, puis une simple décision : chauffer ou pas.",
+  "applis": [
+   "can",
+   "qcm-can"
+  ]
+ },
+ {
+  "adresse": "combustion",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 50,
+  "question": "Pourquoi un feu s'éteint-il sous un couvercle ?",
+  "notion": "L'énergie de combustion",
+  "intro": "L'huile est toujours là, la chaleur aussi. Pourtant la flamme meurt.",
+  "applis": [
+   "isolex",
+   "qcm-energie"
+  ]
+ },
+ {
+  "adresse": "comparateur",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "sig",
+  "ordre": 50,
+  "question": "Comment une veilleuse sait-elle qu'il fait nuit ?",
+  "notion": "Le comparateur",
+  "intro": "La lumière baisse peu à peu. À un moment précis, la veilleuse décide : allumée.",
+  "applis": [
+   "sim",
+   "moniteur"
+  ]
+ },
+ {
+  "adresse": "boutons",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 60,
+  "question": "Pourquoi un bouton lit-il n'importe quoi ?",
+  "notion": "Les boutons poussoirs et la résistance de rappel",
+  "intro": "Personne n'appuie, et pourtant la carte lit 0, puis 1, puis 0. Il manque une résistance.",
+  "applis": [
+   "sim",
+   "moniteur"
+  ]
+ },
+ {
+  "adresse": "filtrage",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "sig",
+  "ordre": 60,
+  "question": "Comment un caisson ne garde-t-il que les graves ?",
+  "notion": "Les filtres",
+  "intro": "La musique mélange graves et aigus. Le caisson reçoit tout, mais un filtre fait le tri.",
+  "applis": [
+   "dephasage",
+   "sim"
+  ]
+ },
+ {
+  "adresse": "logique-combinatoire",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "ard",
+  "ordre": 60,
+  "question": "Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ?",
+  "notion": "Les portes logiques ET, OU, NON",
+  "intro": "Il démarre si tu appuies ET si la porte est fermée. Une seule condition ne suffit pas.",
+  "applis": [
+   "sim"
+  ]
+ },
+ {
+  "adresse": "rendement",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "mot",
+  "ordre": 60,
+  "question": "Quelle part de l'énergie sert vraiment ?",
+  "notion": "Le rendement",
+  "intro": "Ton chargeur est tiède. Une partie de l'électricité n'arrivera jamais dans la batterie.",
+  "applis": [
+   "qcm-energie",
+   "moteur-dc"
+  ]
+ },
+ {
+  "adresse": "diodes",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 70,
+  "question": "Comment protéger une carte d'une pile à l'envers ?",
+  "notion": "La diode",
+  "intro": "Une pile branchée dans le mauvais sens peut détruire un montage. Une diode à quelques centimes l'évite.",
+  "applis": [
+   "sim",
+   "sim-led"
+  ]
+ },
+ {
+  "adresse": "isolation-habitat",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "mot",
+  "ordre": 70,
+  "question": "Comment arrêter de chauffer la rue ?",
+  "notion": "L'isolation d'une maison",
+  "intro": "La chaleur va toujours vers le froid. On ne peut pas l'arrêter, mais on peut la ralentir.",
+  "applis": [
+   "qcm-energie",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "microcontroleur",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "ard",
+  "ordre": 70,
+  "question": "Que cache la puce noire au milieu de la carte ?",
+  "notion": "Le microcontrôleur",
+  "intro": "Un calculateur, des mémoires, une horloge et des entrées-sorties : tout un ordinateur dans une seule puce.",
+  "applis": [
+   "sim",
+   "moniteur"
+  ]
+ },
+ {
+  "adresse": "pont-wheatstone",
+  "niveaux": [
+   "TSI"
+  ],
+  "theme": "sig",
+  "ordre": 70,
+  "question": "Comment une balance sent-elle quelques grammes ?",
+  "notion": "Le pont de Wheatstone",
+  "intro": "Une jauge collée sur du métal passe de 350 à 350,1 Ω. Comment voir un si petit changement ?",
+  "applis": [
+   "qcm-pont",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "algorithmes",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "ard",
+  "ordre": 80,
+  "question": "Comment faire répéter une tâche à une machine ?",
+  "notion": "Les algorithmes et les boucles",
+  "intro": "« Tant qu'il reste de la vaisselle, lave une assiette. » Voilà un algorithme.",
+  "applis": [
+   "qcm-python",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "condensateurs",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 80,
+  "question": "Pourquoi un voyant reste-t-il allumé après la coupure ?",
+  "notion": "Le condensateur",
+  "intro": "Tu débranches un chargeur, son voyant s'éteint doucement. Un petit réservoir se vide.",
+  "applis": [
+   "qcm-cond",
+   "sim"
+  ]
+ },
+ {
+  "adresse": "fresnel",
+  "niveaux": [
+   "T_EE",
+   "TSIN",
+   "TOUT"
+  ],
+  "theme": "sig",
+  "ordre": 80,
+  "question": "Pourquoi 3 V + 4 V peuvent-ils faire 5 V ?",
+  "notion": "Les vecteurs de Fresnel",
+  "intro": "En alternatif, deux tensions n'atteignent pas toujours leur maximum au même moment. On ne peut plus les additionner simplement.",
+  "applis": [
+   "fresnel-bd",
+   "dephasage"
+  ]
+ },
+ {
+  "adresse": "moteur-courant-continu",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "mot",
+  "ordre": 80,
+  "question": "Pourquoi une perceuse ralentit-elle quand elle force ?",
+  "notion": "Le moteur à courant continu",
+  "intro": "Dans le vide, elle siffle. Dans le mur, elle peine. Pourtant la batterie n'a pas changé.",
+  "applis": [
+   "moteur-dc",
+   "qcm-energie"
+  ]
+ },
+ {
+  "adresse": "bobines",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 90,
+  "question": "Pourquoi couper un moteur peut-il tuer un transistor ?",
+  "notion": "La bobine et la diode de roue libre",
+  "intro": "Un moteur, un relais, un électroaimant : tous contiennent une bobine. Et une bobine déteste qu'on coupe son courant.",
+  "applis": [
+   "sim"
+  ]
+ },
+ {
+  "adresse": "diagramme-etats",
+  "niveaux": [
+   "I2D"
+  ],
+  "theme": "ard",
+  "ordre": 90,
+  "question": "Comment la lumière du couloir s'éteint-elle toute seule ?",
+  "notion": "Le diagramme d'état",
+  "intro": "Tu appuies, elle s'allume. Quelques secondes plus tard, elle s'éteint. Deux états, deux flèches.",
+  "applis": [
+   "sim",
+   "moniteur"
+  ]
+ },
+ {
+  "adresse": "moteur-asynchrone",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "mot",
+  "ordre": 90,
+  "question": "Pourquoi tourne-t-il à 1 440 et jamais à 1 500 tr/min ?",
+  "notion": "Le moteur asynchrone",
+  "intro": "Ascenseurs, pompes, machines-outils : il est partout. Et il a toujours un petit temps de retard.",
+  "applis": [
+   "dephasage",
+   "qcm-sinus"
+  ]
+ },
+ {
+  "adresse": "systemes-asservis",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "sig",
+  "ordre": 90,
+  "question": "Comment un four garde-t-il 180 °C ?",
+  "notion": "Les systèmes asservis",
+  "intro": "Tu ouvres la porte, la température chute. Le four le voit et chauffe plus fort, sans toi.",
+  "applis": [
+   "sim",
+   "qcm-energie"
+  ]
+ },
+ {
+  "adresse": "eolienne",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "mot",
+  "ordre": 100,
+  "question": "Et si le vent souffle deux fois plus fort ?",
+  "notion": "La puissance d'une éolienne",
+  "intro": "On pourrait croire que l'éolienne produit le double. C'est bien plus que cela.",
+  "applis": [
+   "qcm-energie",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "relais",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 100,
+  "question": "Comment une carte de 5 V allume-t-elle une lampe de 24 V ?",
+  "notion": "Le relais",
+  "intro": "La carte ne peut pas alimenter la lampe. Mais elle peut appuyer sur l'interrupteur à ta place.",
+  "applis": [
+   "sim"
+  ]
+ },
+ {
+  "adresse": "reseaux",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "ard",
+  "ordre": 100,
+  "question": "Comment un message trouve-t-il le bon ordinateur ?",
+  "notion": "L'adresse IP et le masque",
+  "intro": "Des centaines de machines au lycée, des milliards sur Internet. Ton message arrive pourtant à une seule.",
+  "applis": [
+   "subnet",
+   "qcm-reseaux"
+  ]
+ },
+ {
+  "adresse": "hydraulique",
+  "niveaux": [
+   "2I2D"
+  ],
+  "theme": "mot",
+  "ordre": 110,
+  "question": "Beaucoup d'eau ou une grande chute ?",
+  "notion": "La centrale hydraulique",
+  "intro": "Un torrent de montagne et un grand fleuve peuvent produire autant d'électricité.",
+  "applis": [
+   "pompe",
+   "isolex"
+  ]
+ },
+ {
+  "adresse": "transistor-bipolaire",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 110,
+  "question": "Comment commander 200 mA avec une broche de 20 mA ?",
+  "notion": "Le transistor bipolaire",
+  "intro": "Une broche d'Arduino est trop faible pour un ruban de LED. Un petit courant peut en commander un grand.",
+  "applis": [
+   "sim"
+  ]
+ },
+ {
+  "adresse": "mosfet",
+  "niveaux": [
+   "TSIN"
+  ],
+  "theme": "elec",
+  "ordre": 120,
+  "question": "Comment régler la vitesse d'un moteur ?",
+  "notion": "Le MOSFET et la PWM",
+  "intro": "La carte ne sait faire que 0 ou 5 V. Elle allume et éteint le moteur 490 fois par seconde.",
+  "applis": [
+   "sim"
+  ]
+ }
+]

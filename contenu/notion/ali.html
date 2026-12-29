@@ -1,0 +1,15 @@
+<ul class="but"><li>Calculer un gain</li><li>Repérer une saturation</li></ul>
+<h2>Règle l'amplification</h2>
+<p>R<sub>1</sub> = 10 kΩ, alimentation ± 12 V.</p>
+<div data-lab="ali"></div>
+<div class="loi"><b>L'idée</b>
+<p>Deux résistances fixent le gain G. La sortie vaut G fois l'entrée.</p></div>
+<p class="eq">V<sub>s</sub> = (1 + <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>) × V<sub>e</sub></p>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier la limite. La sortie ne dépasse jamais l'alimentation : au-delà, le signal est coupé net. C'est la <b>saturation</b>.</p></div>
+<h2>Amplificateur ou comparateur ?</h2>
+<p>Regarde la sortie. Revient-elle sur l'entrée <b>−</b> ? Oui : il amplifie. Non : il compare.</p>
+<details><summary>Pourquoi ce calcul marche-t-il ?</summary><ul><li>Aucun courant n'entre dans les deux entrées</li><li>Quand il amplifie, les deux entrées sont à la même tension</li></ul></details>
+<details><summary>Le montage suiveur</summary><p>La sortie est reliée directement à l'entrée −. Le gain vaut 1 : même tension, mais le capteur n'a plus à fournir de courant.</p></details>
+<details><summary>Bien choisir son ALI</summary><p>Le <b>LM358</b> contient 2 ALI et marche en 0 / 5 V. Attention, sa sortie s'arrête environ 1,5 V sous l'alimentation.</p></details>
+<div data-quiz="notion" data-q='[&quot;R&lt;sub&gt;1&lt;/sub&gt; = 1 kΩ et R&lt;sub&gt;2&lt;/sub&gt; = 4 kΩ. Quel est le gain ?&quot;, 1, [[&quot;4&quot;, &quot;Tu as oublié le « 1 + » de la formule.&quot;], [&quot;5&quot;, &quot;Oui. 1 + 4 / 1 = 5.&quot;], [&quot;0,25&quot;, &quot;Tu as inversé les deux résistances.&quot;]]]'></div>

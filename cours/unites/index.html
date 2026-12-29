@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les unités et les préfixes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment éviter une erreur d'un facteur 1 000 ?</h1><p>5 mA ou 5 A ? Une seule lettre change, et le composant brûle.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Convertir avec les préfixes</li><li>Vérifier une formule</li></ul>
+<h2 id="change-le-prefixe">Change le préfixe</h2>
+<div data-lab="prefixe"></div>
+<div class="loi"><b>L'idée</b>
+<p>Convertis tout dans l'unité de base avant de calculer : ampères, volts, ohms, mètres, secondes.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Pour une surface, le facteur est au carré. 1 m = 1 000 mm, mais 1 m² = <b>1 000 000 mm²</b>.</p></div>
+<h2 id="verifier-une-formule-sans-calculer">Vérifier une formule sans calculer</h2>
+<p>Les deux côtés doivent avoir la même unité. Une distance divisée par un temps donne des m/s : c'est bien une vitesse.</p>
+<details id="convertir-des-km-h-en-m-s"><summary>Convertir des km/h en m/s</summary><p>72 km/h, c'est 72 000 m en 3 600 s, donc <b>20 m/s</b>. Raccourci : on divise par 3,6.</p></details>
+<details id="les-sept-unites-de-base"><summary>Les sept unités de base</summary><p>mètre (m), kilogramme (kg), seconde (s), ampère (A), kelvin (K), mole (mol), candela (cd). Toutes les autres se construisent avec elles.</p></details>
+<div data-quiz="notion" data-q='[&quot;Combien vaut 250 mA en ampères ?&quot;, 1, [[&quot;2,5 A&quot;, &quot;Milli divise par 1 000, pas par 100.&quot;], [&quot;0,25 A&quot;, &quot;Oui. 250 / 1 000 = 0,25.&quot;], [&quot;250 000 A&quot;, &quot;Tu as multiplié. Un milliampère est plus petit qu&#x27;un ampère.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/arrondi/" data-appli><b>Arrondis ! Jungle</b><span>Arrondir correctement un résultat</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../ali/\&quot;&gt;Comment grossir le signal trop faible d&#x27;un capteur ? →&lt;/a&gt;&quot;}"><span></span><a href="../capteurs/">Comment une carte voit-elle la lumière ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

@@ -1,0 +1,12 @@
+<ul class="but"><li>Nommer les blocs d'un microcontrôleur</li><li>Calculer la durée d'une instruction</li></ul>
+<h2>Accélère l'horloge</h2>
+<p>Le PIC 16F877A exécute une instruction simple en 4 coups d'horloge.</p>
+<div data-lab="horloge"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le microcontrôleur lit ses entrées, exécute le programme, puis commande ses sorties. L'horloge donne le rythme.</p></div>
+<h2>Trois mémoires, trois rôles</h2>
+<table><tr><th>Mémoire</th><th>Contient</th><th>Sans courant</th></tr><tr><td>Flash</td><td>le programme</td><td>conservée</td></tr><tr><td>RAM</td><td>les variables</td><td>effacée</td></tr><tr><td>EEPROM</td><td>les réglages</td><td>conservée</td></tr></table>
+<div class="piege"><b>Piège fréquent</b>
+<p>Ranger un réglage dans une variable. À la coupure, la RAM s'efface et le réglage est perdu.</p></div>
+<details><summary>Du dessin au code machine</summary><p>Tu dessines un organigramme ou tu écris du code. Un logiciel le traduit en 0 et en 1, puis le transfère dans la puce.</p></details>
+<div data-quiz="notion" data-q='[&quot;Une box garde le mot de passe Wi-Fi après une coupure. Où est-il rangé ?&quot;, 1, [[&quot;Dans la RAM&quot;, &quot;La RAM s&#x27;efface dès que le courant est coupé.&quot;], [&quot;Dans une mémoire comme l&#x27;EEPROM&quot;, &quot;Oui. Elle garde ses données sans courant.&quot;], [&quot;Dans l&#x27;horloge&quot;, &quot;L&#x27;horloge donne le rythme, elle ne retient rien.&quot;]]]'></div>

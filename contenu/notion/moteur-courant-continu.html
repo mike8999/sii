@@ -1,0 +1,13 @@
+<ul class="but"><li>Prévoir la vitesse d'un moteur</li><li>Relier couple et courant</li></ul>
+<h2>Fais-la forcer</h2>
+<div data-lab="mcc"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li>La <b>tension</b> fixe la vitesse</li><li>L'<b>effort</b> fixe le courant : plus le moteur force, plus il en demande</li></ul></div>
+<h2>Le calcul en deux étapes</h2>
+<p>U = 12 V, R = 0,5 Ω, I = 4 A, k = 0,02 V·s/rad.</p>
+<ol class="et"><li><span>Tension utile à la rotation : E = 12 − 0,5 × 4 = <b>10 V</b></span></li><li><span>Vitesse : ω = 10 / 0,02 = <b>500 rad/s</b>, soit 4 775 tr/min</span></li></ol>
+<div class="piege"><b>Danger</b>
+<p>Bloquer le moteur. Il ne tourne plus, donc E = 0 : le courant grimpe à U / R, ici 24 A. Il chauffe et peut brûler.</p></div>
+<details><summary>Les formules utiles</summary><ul><li>U = E + R × I</li><li>E = k × ω</li><li>Couple : C = k × I</li><li>ω = 2π × N / 60, avec N en tr/min</li></ul></details>
+<details><summary>Changer de sens, ralentir</summary><ul><li><b>Autre sens</b> : on inverse les deux fils</li><li><b>Plus lent et plus fort</b> : on ajoute un réducteur</li><li><b>En le faisant tourner à la main</b> : il devient générateur</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Tu veux que le moteur tourne deux fois moins vite. Que changes-tu ?&quot;, 1, [[&quot;Le courant&quot;, &quot;Le courant dépend de l&#x27;effort demandé, tu ne le choisis pas.&quot;], [&quot;La tension&quot;, &quot;Oui. À vide, moitié moins de volts, moitié moins de vitesse.&quot;], [&quot;Le sens des fils&quot;, &quot;Il tournerait dans l&#x27;autre sens, à la même vitesse.&quot;]]]'></div>

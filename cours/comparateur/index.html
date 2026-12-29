@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le comparateur</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment une veilleuse sait-elle qu'il fait nuit ?</h1><p>La lumière baisse peu à peu. À un moment précis, la veilleuse décide : allumée.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Prévoir la sortie d'un comparateur</li><li>Régler un seuil</li></ul>
+<h2 id="fais-tomber-la-nuit">Fais tomber la nuit</h2>
+<div data-lab="comparateur"></div>
+<div class="loi"><b>L'idée</b>
+<p>L'ALI compare deux tensions. Si V+ est la plus grande, la sortie est haute. Sinon, elle est basse. Il n'y a rien entre les deux.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Chercher un gain. Sans retour de la sortie sur l'entrée −, il n'y a pas de formule : seulement une comparaison.</p></div>
+<h2 id="avant-de-decider-preparer-le-signal">Avant de décider, préparer le signal</h2>
+<ol class="et"><li><span><b>Filtrer</b> : enlever les parasites</span></li><li><span><b>Amplifier</b> : rendre le signal assez grand</span></li><li><span><b>Comparer</b> ou <b>convertir</b> : obtenir une information utilisable</span></li></ol>
+<details id="amplificateur-inverseur"><summary>Amplificateur inverseur</summary><p>Si l'entrée arrive par R<sub>1</sub> sur l'entrée −, la sortie change de signe : V<sub>s</sub> = − (R<sub>2</sub> / R<sub>1</sub>) × V<sub>e</sub>.</p></details>
+<details id="pourquoi-deux-seuils-parfois"><summary>Pourquoi deux seuils, parfois ?</summary><p>Près du seuil, la lampe clignoterait. Avec un seuil pour allumer et un autre pour éteindre, elle reste stable.</p></details>
+<div data-quiz="notion" data-q='[&quot;V+ = 2,4 V et V− = 2,5 V. Que fait la sortie ?&quot;, 1, [[&quot;Elle vaut 0,1 V&quot;, &quot;Le comparateur ne donne pas l&#x27;écart, il donne une décision.&quot;], [&quot;Elle est à l&#x27;état bas&quot;, &quot;Oui. V+ est plus petite, même de très peu.&quot;], [&quot;Elle est à l&#x27;état haut&quot;, &quot;Il faudrait que V+ dépasse V−.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../ali/\&quot;&gt;← Comment grossir le signal trop faible d&#x27;un capteur ?&lt;/a&gt;&lt;a href=\&quot;../filtrage/\&quot;&gt;Comment un caisson ne garde-t-il que les graves ? →&lt;/a&gt;&quot;}"><a href="../ali/">← Comment grossir le signal trop faible d'un capteur ?</a><a href="../filtrage/">Comment un caisson ne garde-t-il que les graves ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

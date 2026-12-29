@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les boutons poussoirs et la résistance de rappel</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--elec)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Pourquoi un bouton lit-il n'importe quoi ?</h1><p>Personne n'appuie, et pourtant la carte lit 0, puis 1, puis 0. Il manque une résistance.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Brancher un bouton correctement</li><li>Prévoir ce que lit la carte</li></ul>
+<h2 id="donne-une-valeur-sure-a-l-entree">Donne une valeur sûre à l'entrée</h2>
+<div data-lab="bouton"></div>
+<div class="loi"><b>L'idée</b>
+<p>Une résistance de rappel relie l'entrée au 5 V ou à GND. Quand personne n'appuie, c'est elle qui décide.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Avec INPUT_PULLUP, tout est inversé : appuyer donne <b>0</b>, relâcher donne <b>1</b>.</p></div>
+<h2 id="un-appui-plusieurs-signaux">Un appui, plusieurs signaux</h2>
+<p>Le contact rebondit pendant quelques millisecondes. La carte est rapide : elle peut compter 3 appuis au lieu d'un. Ignore l'entrée pendant 20 à 50 ms après chaque changement.</p>
+<details id="le-bouton-a-4-pattes"><summary>Le bouton à 4 pattes</summary><p>Les pattes sont déjà reliées deux par deux. Branche-toi en <b>diagonale</b> : cela marche toujours.</p></details>
+<details id="bouton-no-ou-bouton-nc"><summary>Bouton NO ou bouton NC ?</summary><ul><li><b>NO</b> : appuyer ferme le circuit. C'est le plus courant.</li><li><b>NC</b> : appuyer ouvre le circuit. On l'utilise pour les arrêts : si un fil casse, la machine s'arrête aussi.</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Un bouton est branché entre D2 et GND, avec INPUT_PULLUP. Tu appuies. Que lit la carte ?&quot;, 1, [[&quot;1&quot;, &quot;C&#x27;est la valeur au repos : la résistance interne tire l&#x27;entrée vers 5 V.&quot;], [&quot;0&quot;, &quot;Oui. Appuyer relie directement D2 à GND.&quot;], [&quot;Une valeur au hasard&quot;, &quot;Non : la résistance interne est là justement pour l&#x27;éviter.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../led/\&quot;&gt;← Comment allumer une LED sans la griller ?&lt;/a&gt;&lt;a href=\&quot;../diodes/\&quot;&gt;Comment protéger une carte d&#x27;une pile à l&#x27;envers ? →&lt;/a&gt;&quot;}"><a href="../led/">← Comment allumer une LED sans la griller ?</a><a href="../diodes/">Comment protéger une carte d'une pile à l'envers ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

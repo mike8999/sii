@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les règles d&#x27;écriture du code</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Pourquoi ton programme refuse-t-il de compiler ?</h1><p>Une majuscule de trop, un point-virgule oublié, et plus rien ne marche. Apprends à repérer le coupable.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Trouver une erreur en 20 secondes</li><li>Écrire un code que les autres comprennent</li></ul>
+<h2 id="choisis-une-erreur">Choisis une erreur</h2>
+<div data-lab="erreurs"></div>
+<div class="loi"><b>Le bon réflexe</b>
+<p>Lis le <b>premier</b> message d'erreur. Regarde la ligne indiquée, et aussi celle juste avant.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Croire qu'un programme qui compile est juste. Le compilateur vérifie l'écriture, pas l'idée.</p></div>
+<h2 id="un-nom-qui-dit-tout">Un nom qui dit tout</h2>
+<p><code>int x = 9;</code> ne dit rien. <code>const int BROCHE_LED = 9;</code> dit tout.</p>
+<ul><li>Variable : <code>vitesseMoteur</code></li><li>Constante : <code>BROCHE_LED</code></li><li>Avec son unité : <code>dureeMs</code></li></ul>
+<details id="le-controle-s-c-a-n-avant-de-televerser"><summary>Le contrôle S.C.A.N. avant de téléverser</summary><ul><li><b>S</b>ignes : points-virgules, parenthèses, accolades</li><li><b>C</b>asse : majuscules et minuscules</li><li><b>A</b>lignement : chaque bloc est décalé</li><li><b>N</b>oms : chaque variable dit son rôle</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Quelle ligne est correcte ?&quot;, 2, [[&quot;digitalwrite(3, HIGH);&quot;, &quot;Il manque la majuscule de Write.&quot;], [&quot;digitalWrite(3; HIGH)&quot;, &quot;Une virgule sépare les valeurs, et le point-virgule va à la fin.&quot;], [&quot;digitalWrite(3, HIGH);&quot;, &quot;Oui. Majuscule, virgule et point-virgule : tout y est.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a><a href="/isole-x/qcm/python-bases/" data-appli><b>QCM Python</b><span>Variables, conditions et boucles</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../langage-arduino/\&quot;&gt;← Comment un programme prend-il une décision ?&lt;/a&gt;&lt;a href=\&quot;../../tsin/\&quot; data-retour&gt;Retour aux chapitres&lt;/a&gt;&quot;}"><a href="../langage-arduino/">← Comment un programme prend-il une décision ?</a><a href="../numeration/">Comment compter avec seulement 0 et 1 ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le moteur à courant continu</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--mot)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Énergie et moteurs</a><h1>Pourquoi une perceuse ralentit-elle quand elle force ?</h1><p>Dans le vide, elle siffle. Dans le mur, elle peine. Pourtant la batterie n'a pas changé.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Prévoir la vitesse d'un moteur</li><li>Relier couple et courant</li></ul>
+<h2 id="fais-la-forcer">Fais-la forcer</h2>
+<div data-lab="mcc"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li>La <b>tension</b> fixe la vitesse</li><li>L'<b>effort</b> fixe le courant : plus le moteur force, plus il en demande</li></ul></div>
+<h2 id="le-calcul-en-deux-etapes">Le calcul en deux étapes</h2>
+<p>U = 12 V, R = 0,5 Ω, I = 4 A, k = 0,02 V·s/rad.</p>
+<ol class="et"><li><span>Tension utile à la rotation : E = 12 − 0,5 × 4 = <b>10 V</b></span></li><li><span>Vitesse : ω = 10 / 0,02 = <b>500 rad/s</b>, soit 4 775 tr/min</span></li></ol>
+<div class="piege"><b>Danger</b>
+<p>Bloquer le moteur. Il ne tourne plus, donc E = 0 : le courant grimpe à U / R, ici 24 A. Il chauffe et peut brûler.</p></div>
+<details id="les-formules-utiles"><summary>Les formules utiles</summary><ul><li>U = E + R × I</li><li>E = k × ω</li><li>Couple : C = k × I</li><li>ω = 2π × N / 60, avec N en tr/min</li></ul></details>
+<details id="changer-de-sens-ralentir"><summary>Changer de sens, ralentir</summary><ul><li><b>Autre sens</b> : on inverse les deux fils</li><li><b>Plus lent et plus fort</b> : on ajoute un réducteur</li><li><b>En le faisant tourner à la main</b> : il devient générateur</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Tu veux que le moteur tourne deux fois moins vite. Que changes-tu ?&quot;, 1, [[&quot;Le courant&quot;, &quot;Le courant dépend de l&#x27;effort demandé, tu ne le choisis pas.&quot;], [&quot;La tension&quot;, &quot;Oui. À vide, moitié moins de volts, moitié moins de vitesse.&quot;], [&quot;Le sens des fils&quot;, &quot;Il tournerait dans l&#x27;autre sens, à la même vitesse.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/S-QUENCE-4-TP-Motor-ducteur/" data-appli><b>Motoréducteur</b><span>Tension, couple, vitesse et rendement</span></a><a href="/isole-x/qcm/energetique/" data-appli><b>QCM Énergie</b><span>Des questions corrigées sur l&#x27;énergie</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../isolation-habitat/\&quot;&gt;← Comment arrêter de chauffer la rue ?&lt;/a&gt;&lt;a href=\&quot;../moteur-asynchrone/\&quot;&gt;Pourquoi tourne-t-il à 1 440 et jamais à 1 500 tr/min ? →&lt;/a&gt;&quot;}"><a href="../isolation-habitat/">← Comment arrêter de chauffer la rue ?</a><a href="../moteur-asynchrone/">Pourquoi tourne-t-il à 1 440 et jamais à 1 500 tr/min ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

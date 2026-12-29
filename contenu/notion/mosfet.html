@@ -1,0 +1,21 @@
+<ul class="but"><li>Calculer une tension moyenne</li><li>Câbler un MOSFET</li></ul>
+<h2>Change la largeur des impulsions</h2>
+<div data-lab="pwm"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le moteur est trop lent pour suivre. Il ne ressent que la moyenne : la moitié du temps allumé, c'est la moitié de la tension.</p></div>
+<p class="eq">U<sub>moy</sub> = <span class="fr"><span>valeur</span><span>255</span></span> × U</p>
+<h2>Trois composants autour du MOSFET</h2>
+<ol class="et"><li><span><b>Résistance de grille</b>, 220 Ω : elle protège la broche</span></li><li><span><b>Pull-down</b>, 10 kΩ : le moteur ne démarre pas tout seul</span></li><li><span><b>Diode de roue libre</b> : elle absorbe la surtension</span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Prendre un MOSFET prévu pour 10 V. Avec les 5 V d'Arduino, il conduit mal et chauffe. Choisis un modèle « logic level », comme l'IRLZ44N.</p></div>
+<details><summary>Bipolaire ou MOSFET ?</summary><ul><li><b>Bipolaire</b> : commandé par un courant, pour quelques centaines de mA</li><li><b>MOSFET</b> : commandé par une tension, pour plusieurs ampères</li></ul></details>
+<details><summary>Le programme</summary><pre>const int MOTEUR = 9;  // broche PWM
+
+void setup() {
+  pinMode(MOTEUR, OUTPUT);
+}
+
+void loop() {
+  analogWrite(MOTEUR, 128);  // moitié de la tension
+}</pre></details>
+<div data-quiz="notion" data-q='[&quot;Moteur de 12 V, analogWrite(9, 64). Quelle tension moyenne reçoit-il ?&quot;, 1, [[&quot;6 V&quot;, &quot;6 V, c&#x27;est pour 128, la moitié de 255.&quot;], [&quot;environ 3 V&quot;, &quot;Oui. 64 est le quart de 255, donc un quart de 12 V.&quot;], [&quot;64 V&quot;, &quot;64 est une commande entre 0 et 255, pas une tension.&quot;]]]'></div>

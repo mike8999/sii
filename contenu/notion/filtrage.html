@@ -1,0 +1,11 @@
+<ul class="but"><li>Choisir le bon filtre</li><li>Lire une fréquence de coupure</li></ul>
+<h2>Fais passer un son</h2>
+<p>Le filtre coupe à 1 000 Hz.</p>
+<div data-lab="filtre"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li><b>Passe-bas</b> : garde les graves</li><li><b>Passe-haut</b> : garde les aigus</li><li><b>Passe-bande</b> : garde une zone au milieu</li></ul></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Croire qu'un filtre change la note. Il change la <b>force</b> du signal, jamais sa fréquence.</p></div>
+<details><summary>Fabriquer un filtre passe-bas</summary><p>Une résistance et un condensateur suffisent : f<sub>c</sub> = 1 / (2 × π × R × C). Avec 1,6 kΩ et 100 nF, la coupure est à environ 1 000 Hz. Un vrai filtre coupe en douceur, pas d'un coup.</p></details>
+<details><summary>Un son est un mélange</summary><p>Tout signal périodique est une somme de sinusoïdes : une principale, le <b>fondamental</b>, et d'autres plus rapides, les <b>harmoniques</b>.</p></details>
+<div data-quiz="notion" data-q='[&quot;Un capteur de température est brouillé par des parasites très rapides. Quel filtre ?&quot;, 0, [[&quot;Passe-bas&quot;, &quot;Oui. La température change lentement, les parasites sont rapides.&quot;], [&quot;Passe-haut&quot;, &quot;Tu garderais les parasites et tu perdrais la mesure.&quot;], [&quot;Aucun&quot;, &quot;Les parasites fausseraient chaque lecture.&quot;]]]'></div>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le diagramme d&#x27;état</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment la lumière du couloir s'éteint-elle toute seule ?</h1><p>Tu appuies, elle s'allume. Quelques secondes plus tard, elle s'éteint. Deux états, deux flèches.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Lire un diagramme d'état</li><li>Écrire une transition</li></ul>
+<h2 id="laisse-passer-le-temps">Laisse passer le temps</h2>
+<div data-lab="etats"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le système est toujours dans <b>un seul état</b>. Il en change quand la condition écrite sur la flèche devient vraie.</p></div>
+<h2 id="construire-un-diagramme">Construire un diagramme</h2>
+<ol class="et"><li><span>Lister les entrées et les sorties</span></li><li><span>Nommer les états et leurs actions</span></li><li><span>Tracer les flèches</span></li><li><span>Écrire la condition de chaque flèche</span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier la flèche de départ. Sans elle, le système ne sait pas dans quel état commencer.</p></div>
+<details id="ecrire-les-conditions-dans-stateflow"><summary>Écrire les conditions dans Stateflow</summary><ul><li><code>[a]</code> : a vaut 1</li><li><code>[!a]</code> : a vaut 0</li><li><code>[a &amp;&amp; b]</code> : a et b valent 1</li><li><code>after(10,sec)</code> : après 10 secondes</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;La lumière est allumée. Quelle condition la fait passer à « éteinte » ?&quot;, 1, [[&quot;[BP]&quot;, &quot;Appuyer sert à allumer, pas à éteindre.&quot;], [&quot;after(30,sec)&quot;, &quot;Oui. Le temps écoulé déclenche le changement d&#x27;état.&quot;], [&quot;Aucune&quot;, &quot;Sans condition remplie, elle resterait allumée.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite" data-suite="{&quot;i2d&quot;: &quot;&lt;a href=\&quot;../algorithmes/\&quot;&gt;← Comment faire répéter une tâche à une machine ?&lt;/a&gt;&lt;a href=\&quot;../../i2d/\&quot; data-retour&gt;Retour aux chapitres&lt;/a&gt;&quot;}"><a href="../algorithmes/">← Comment faire répéter une tâche à une machine ?</a><a href="../reseaux/">Comment un message trouve-t-il le bon ordinateur ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

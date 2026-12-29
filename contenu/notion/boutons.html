@@ -1,0 +1,12 @@
+<ul class="but"><li>Brancher un bouton correctement</li><li>Prévoir ce que lit la carte</li></ul>
+<h2>Donne une valeur sûre à l'entrée</h2>
+<div data-lab="bouton"></div>
+<div class="loi"><b>L'idée</b>
+<p>Une résistance de rappel relie l'entrée au 5 V ou à GND. Quand personne n'appuie, c'est elle qui décide.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Avec INPUT_PULLUP, tout est inversé : appuyer donne <b>0</b>, relâcher donne <b>1</b>.</p></div>
+<h2>Un appui, plusieurs signaux</h2>
+<p>Le contact rebondit pendant quelques millisecondes. La carte est rapide : elle peut compter 3 appuis au lieu d'un. Ignore l'entrée pendant 20 à 50 ms après chaque changement.</p>
+<details><summary>Le bouton à 4 pattes</summary><p>Les pattes sont déjà reliées deux par deux. Branche-toi en <b>diagonale</b> : cela marche toujours.</p></details>
+<details><summary>Bouton NO ou bouton NC ?</summary><ul><li><b>NO</b> : appuyer ferme le circuit. C'est le plus courant.</li><li><b>NC</b> : appuyer ouvre le circuit. On l'utilise pour les arrêts : si un fil casse, la machine s'arrête aussi.</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Un bouton est branché entre D2 et GND, avec INPUT_PULLUP. Tu appuies. Que lit la carte ?&quot;, 1, [[&quot;1&quot;, &quot;C&#x27;est la valeur au repos : la résistance interne tire l&#x27;entrée vers 5 V.&quot;], [&quot;0&quot;, &quot;Oui. Appuyer relie directement D2 à GND.&quot;], [&quot;Une valeur au hasard&quot;, &quot;Non : la résistance interne est là justement pour l&#x27;éviter.&quot;]]]'></div>

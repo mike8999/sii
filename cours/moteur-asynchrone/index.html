@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le moteur asynchrone</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--mot)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Énergie et moteurs</a><h1>Pourquoi tourne-t-il à 1 440 et jamais à 1 500 tr/min ?</h1><p>Ascenseurs, pompes, machines-outils : il est partout. Et il a toujours un petit temps de retard.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Calculer la vitesse du champ tournant</li><li>Calculer le glissement</li></ul>
+<h2 id="change-la-frequence">Change la fréquence</h2>
+<div data-lab="mas"></div>
+<div class="loi"><b>L'idée</b>
+<p>Les bobines créent un champ magnétique qui tourne. Il entraîne le rotor, qui suit toujours un peu moins vite.</p></div>
+<p class="eq">N<sub>s</sub> = <span class="fr"><span>60 × f</span><span>p</span></span></p>
+<p>f est la fréquence en hertz, p le nombre de <b>paires</b> de pôles.</p>
+<div class="piege"><b>Piège fréquent</b>
+<p>Confondre pôles et paires de pôles. Un moteur à 4 pôles a <b>2 paires</b> : p = 2.</p></div>
+<h2 id="le-retard-s-appelle-le-glissement">Le retard s'appelle le glissement</h2>
+<ol class="et"><li><span>Vitesse du champ : 60 × 50 / 2 = <b>1 500 tr/min</b></span></li><li><span>Vitesse réelle : <b>1 440 tr/min</b></span></li><li><span>Glissement : (1 500 − 1 440) / 1 500 = 0,04, soit <b>4 %</b></span></li></ol>
+<details id="et-s-il-allait-aussi-vite-que-le-champ"><summary>Et s'il allait aussi vite que le champ ?</summary><p>Le rotor ne verrait plus le champ bouger. Plus de courant dans le rotor, donc plus de force : il ralentirait aussitôt.</p></details>
+<details id="changer-de-sens-ou-de-vitesse"><summary>Changer de sens ou de vitesse</summary><ul><li><b>Sens</b> : on échange deux des trois phases</li><li><b>Vitesse</b> : un variateur change la fréquence</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Réseau de 50 Hz, moteur à 6 pôles. À quelle vitesse tourne le champ ?&quot;, 1, [[&quot;500 tr/min&quot;, &quot;Tu as divisé par 6. Il faut diviser par le nombre de paires.&quot;], [&quot;1 000 tr/min&quot;, &quot;Oui. 6 pôles, c&#x27;est 3 paires : 3 000 / 3.&quot;], [&quot;3 000 tr/min&quot;, &quot;C&#x27;est pour une seule paire de pôles.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/dephasage-fresnel/" data-appli><b>Déphasage et Fresnel</b><span>Des flèches qui tournent et leurs courbes</span></a><a href="/isole-x/qcm/tensions-sinusoidales/" data-appli><b>QCM Tensions sinusoïdales</b><span>Période, fréquence et valeur efficace</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../moteur-courant-continu/\&quot;&gt;← Pourquoi une perceuse ralentit-elle quand elle force ?&lt;/a&gt;&lt;a href=\&quot;../eolienne/\&quot;&gt;Et si le vent souffle deux fois plus fort ? →&lt;/a&gt;&quot;}"><a href="../moteur-courant-continu/">← Pourquoi une perceuse ralentit-elle quand elle force ?</a><a href="../eolienne/">Et si le vent souffle deux fois plus fort ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

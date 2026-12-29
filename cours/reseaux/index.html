@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L&#x27;adresse IP et le masque</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Comment un message trouve-t-il le bon ordinateur ?</h1><p>Des centaines de machines au lycée, des milliards sur Internet. Ton message arrive pourtant à une seule.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Lire une adresse IP et son masque</li><li>Savoir quand il faut un routeur</li></ul>
+<h2 id="envoie-un-message">Envoie un message</h2>
+<p>Ton ordinateur a l'adresse 192.168.1.10.</p>
+<div data-lab="ip"></div>
+<div class="loi"><b>L'idée</b>
+<p>L'adresse a deux parties : le réseau, puis la machine. Le masque dit où couper. Même réseau : envoi direct. Autre réseau : on passe par le routeur.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Donner la même adresse à deux machines. Elles se gênent et la connexion tombe. Le DHCP évite cela : il distribue les adresses.</p></div>
+<h2 id="combien-de-machines">Combien de machines ?</h2>
+<p>Masque /24 : il reste 32 − 24 = 8 bits pour les machines, donc 256 adresses. On en retire 2, celle du réseau et celle de diffusion : <b>254 machines</b>.</p>
+<details id="qui-fait-quoi-dans-un-reseau"><summary>Qui fait quoi dans un réseau ?</summary><ul><li><b>Switch</b> : relie les machines d'un même réseau</li><li><b>Routeur</b> : relie deux réseaux, par exemple le lycée et Internet</li><li><b>Pare-feu</b> : filtre ce qui entre et ce qui sort</li><li><b>DNS</b> : trouve l'adresse IP qui correspond au nom d'un site</li></ul></details>
+<details id="bus-anneau-etoile"><summary>Bus, anneau, étoile</summary><p>L'étoile est la plus courante : tout passe par un switch au centre. Si un câble lâche, une seule machine est coupée. Si le switch lâche, tout s'arrête.</p></details>
+<div data-quiz="notion" data-q='[&quot;Masque /24. 192.168.1.10 et 192.168.2.10 sont-elles sur le même réseau ?&quot;, 1, [[&quot;Oui, elles finissent pareil&quot;, &quot;La fin désigne la machine. Regarde les trois premiers nombres.&quot;], [&quot;Non&quot;, &quot;Oui. 192.168.1 et 192.168.2 sont deux réseaux différents.&quot;], [&quot;Oui, elles commencent par 192.168&quot;, &quot;Avec /24, le troisième nombre compte aussi.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/Calculateur-d-adresse-de-sous-r-seau/" data-appli><b>Calculateur d&#x27;adresses IP</b><span>Réseau, masque et plage d&#x27;adresses</span></a><a href="/isole-x/qcm/reseaux-facile/" data-appli><b>QCM Réseaux</b><span>Des questions corrigées, niveau facile</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../../2i2d/\&quot; data-retour&gt;Retour aux chapitres&lt;/a&gt;&quot;}"><a href="../diagramme-etats/">← Comment la lumière du couloir s'éteint-elle toute seule ?</a><a href="../../" data-retour>Retour aux chapitres</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

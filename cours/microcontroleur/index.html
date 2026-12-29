@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le microcontrôleur</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Que cache la puce noire au milieu de la carte ?</h1><p>Un calculateur, des mémoires, une horloge et des entrées-sorties : tout un ordinateur dans une seule puce.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Nommer les blocs d'un microcontrôleur</li><li>Calculer la durée d'une instruction</li></ul>
+<h2 id="accelere-l-horloge">Accélère l'horloge</h2>
+<p>Le PIC 16F877A exécute une instruction simple en 4 coups d'horloge.</p>
+<div data-lab="horloge"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le microcontrôleur lit ses entrées, exécute le programme, puis commande ses sorties. L'horloge donne le rythme.</p></div>
+<h2 id="trois-memoires-trois-roles">Trois mémoires, trois rôles</h2>
+<table><tr><th>Mémoire</th><th>Contient</th><th>Sans courant</th></tr><tr><td>Flash</td><td>le programme</td><td>conservée</td></tr><tr><td>RAM</td><td>les variables</td><td>effacée</td></tr><tr><td>EEPROM</td><td>les réglages</td><td>conservée</td></tr></table>
+<div class="piege"><b>Piège fréquent</b>
+<p>Ranger un réglage dans une variable. À la coupure, la RAM s'efface et le réglage est perdu.</p></div>
+<details id="du-dessin-au-code-machine"><summary>Du dessin au code machine</summary><p>Tu dessines un organigramme ou tu écris du code. Un logiciel le traduit en 0 et en 1, puis le transfère dans la puce.</p></details>
+<div data-quiz="notion" data-q='[&quot;Une box garde le mot de passe Wi-Fi après une coupure. Où est-il rangé ?&quot;, 1, [[&quot;Dans la RAM&quot;, &quot;La RAM s&#x27;efface dès que le courant est coupé.&quot;], [&quot;Dans une mémoire comme l&#x27;EEPROM&quot;, &quot;Oui. Elle garde ses données sans courant.&quot;], [&quot;Dans l&#x27;horloge&quot;, &quot;L&#x27;horloge donne le rythme, elle ne retient rien.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a></div>
+<nav class="suite" data-suite="{&quot;i2d&quot;: &quot;&lt;a href=\&quot;../logique-combinatoire/\&quot;&gt;← Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ?&lt;/a&gt;&lt;a href=\&quot;../algorithmes/\&quot;&gt;Comment faire répéter une tâche à une machine ? →&lt;/a&gt;&quot;}"><a href="../logique-combinatoire/">← Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ?</a><a href="../algorithmes/">Comment faire répéter une tâche à une machine ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

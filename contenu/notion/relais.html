@@ -1,0 +1,11 @@
+<ul class="but"><li>Nommer les contacts d'un relais</li><li>Commander un relais sans danger</li></ul>
+<h2>Alimente la bobine</h2>
+<div data-lab="relais"></div>
+<div class="loi"><b>L'idée</b>
+<p>Un relais est un interrupteur actionné par un électroaimant. La commande et la puissance ne se touchent jamais.</p></div>
+<ul><li><b>COM</b> : la lame qui bouge</li><li><b>NC</b> : relié à COM au repos</li><li><b>NO</b> : relié à COM quand la bobine est alimentée</li></ul>
+<div class="piege"><b>Piège fréquent</b>
+<p>Brancher la bobine directement sur une broche. Elle demande environ 70 mA, la broche en fournit 20. Il faut un transistor et une diode de roue libre.</p></div>
+<details><summary>Et avec un module Grove ?</summary><p>Le transistor et la diode sont déjà dessus. Tu relies le module et tu utilises <code>digitalWrite()</code>.</p></details>
+<details><summary>Sécurité</summary><p>En TP, le côté puissance reste en 12 V ou 24 V. Jamais de 230 V sur une platine d'essai ou un module ouvert.</p></details>
+<div data-quiz="notion" data-q='[&quot;La lampe doit rester éteinte si la carte tombe en panne. Où la brancher ?&quot;, 1, [[&quot;Sur NC&quot;, &quot;NC est fermé au repos : sans commande, la lampe s&#x27;allumerait.&quot;], [&quot;Sur NO&quot;, &quot;Oui. Sans courant dans la bobine, NO reste ouvert.&quot;], [&quot;Sur la bobine&quot;, &quot;La bobine est la commande, pas la puissance.&quot;]]]'></div>

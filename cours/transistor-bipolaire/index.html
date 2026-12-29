@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le transistor bipolaire</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--elec)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Comment commander 200 mA avec une broche de 20 mA ?</h1><p>Une broche d'Arduino est trop faible pour un ruban de LED. Un petit courant peut en commander un grand.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Utiliser un transistor comme interrupteur</li><li>Choisir la résistance de base</li></ul>
+<h2 id="regle-la-resistance-de-base">Règle la résistance de base</h2>
+<div data-lab="bipolaire"></div>
+<div class="loi"><b>L'idée</b>
+<p>Un petit courant dans la base (B) laisse passer un grand courant du collecteur (C) vers l'émetteur (E). Au maximum : I<sub>C</sub> = β × I<sub>B</sub>.</p></div>
+<h2 id="le-calcul-en-trois-etapes">Le calcul en trois étapes</h2>
+<p>Charge de 100 mA, β = 100, commande en 5 V.</p>
+<ol class="et"><li><span>Courant minimal : 100 / 100 = <b>1 mA</b></span></li><li><span>Marge de sécurité : 3 fois plus, soit <b>3 mA</b></span></li><li><span>Résistance : (5 − 0,7) / 0,003 = 1 433 Ω, donc <b>1,2 kΩ</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Prendre une résistance trop grande. Le transistor s'ouvre à moitié, la charge marche mal et il chauffe. Ici, on choisit la valeur <b>en dessous</b>.</p></div>
+<details id="le-brochage-change-selon-le-modele"><summary>Le brochage change selon le modèle</summary><p>Méplat face à toi : <b>C-B-E</b> pour un BC547 ou un P2N2222A, <b>E-B-C</b> pour un PN2222A. Vérifie toujours la documentation.</p></details>
+<div data-quiz="notion" data-q='[&quot;La sortie de la carte est à 0 V. Que fait le transistor ?&quot;, 0, [[&quot;Il bloque, la charge est éteinte&quot;, &quot;Oui. Pas de courant de base, pas de courant de charge.&quot;], [&quot;Il conduit un peu&quot;, &quot;Sans courant dans la base, rien ne passe.&quot;], [&quot;Il chauffe&quot;, &quot;Aucun courant ne le traverse : il reste froid.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../relais/\&quot;&gt;← Comment une carte de 5 V allume-t-elle une lampe de 24 V ?&lt;/a&gt;&lt;a href=\&quot;../mosfet/\&quot;&gt;Comment régler la vitesse d&#x27;un moteur ? →&lt;/a&gt;&quot;}"><a href="../relais/">← Comment une carte de 5 V allume-t-elle une lampe de 24 V ?</a><a href="../mosfet/">Comment régler la vitesse d'un moteur ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

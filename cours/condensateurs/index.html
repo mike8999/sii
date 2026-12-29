@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le condensateur</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--elec)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>Pourquoi un voyant reste-t-il allumé après la coupure ?</h1><p>Tu débranches un chargeur, son voyant s'éteint doucement. Un petit réservoir se vide.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Calculer un temps de charge</li><li>Brancher un condensateur sans risque</li></ul>
+<h2 id="remplis-le-reservoir">Remplis le réservoir</h2>
+<div data-lab="rc"></div>
+<div class="loi"><b>L'idée</b>
+<p>τ = R × C, en secondes. Après τ, il est chargé à 63 %. Après 5 τ, on le considère plein.</p></div>
+<h2 id="un-exemple">Un exemple</h2>
+<p>R = 2 kΩ, C = 100 µF.</p>
+<ol class="et"><li><span>Convertir : 2 000 Ω et 0,0001 F</span></li><li><span>Multiplier : 2 000 × 0,0001 = <b>0,2 s</b></span></li><li><span>Charge terminée : 5 × 0,2 = <b>1 s</b></span></li></ol>
+<div class="piege"><b>Danger</b>
+<p>Un condensateur chimique a un sens : la bande marque le −. À l'envers ou sous une tension trop forte, il peut exploser. Un gros condensateur reste chargé après la coupure.</p></div>
+<details id="lire-un-code-a-trois-chiffres"><summary>Lire un code à trois chiffres</summary><p>Deux chiffres, puis le nombre de zéros, en picofarads. <b>104</b> = 10 suivi de 4 zéros = 100 000 pF = <b>100 nF</b>.</p></details>
+<details id="a-quoi-sert-il"><summary>À quoi sert-il ?</summary><ul><li><b>Lisser</b> une tension redressée</li><li><b>Absorber les parasites</b> : 100 nF tout près de chaque circuit intégré</li><li><b>Effacer les rebonds</b> d'un bouton</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Tu doubles la résistance. La charge est…&quot;, 1, [[&quot;deux fois plus rapide&quot;, &quot;C&#x27;est l&#x27;inverse : la résistance freine le courant qui remplit le condensateur.&quot;], [&quot;deux fois plus lente&quot;, &quot;Oui. τ = R × C : si R double, τ double.&quot;], [&quot;inchangée&quot;, &quot;R compte autant que C dans le calcul de τ.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/condensateur/" data-appli><b>QCM Condensateur</b><span>Des questions corrigées pour vérifier tes acquis</span></a><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;a href=\&quot;../diodes/\&quot;&gt;← Comment protéger une carte d&#x27;une pile à l&#x27;envers ?&lt;/a&gt;&lt;a href=\&quot;../bobines/\&quot;&gt;Pourquoi couper un moteur peut-il tuer un transistor ? →&lt;/a&gt;&quot;}"><a href="../diodes/">← Comment protéger une carte d'une pile à l'envers ?</a><a href="../bobines/">Pourquoi couper un moteur peut-il tuer un transistor ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

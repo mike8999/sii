@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La conversion analogique-numérique</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Combien de nombres pour bien décrire une tension ?</h1><p>Une tension varie en douceur. Un nombre avance par marches. Plus elles sont petites, mieux c'est.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Calculer la taille d'une marche</li><li>Trouver le nombre obtenu</li></ul>
+<h2 id="ajoute-des-bits">Ajoute des bits</h2>
+<div data-lab="cna"></div>
+<div class="loi"><b>L'idée</b>
+<p>La marche s'appelle le <b>quantum</b> q. Un bit de plus, et les marches sont deux fois plus petites.</p></div>
+<p class="eq">q = <span class="fr"><span>V<sub>ref</sub></span><span>2<sup>n</sup></span></span></p>
+<h2 id="un-exemple">Un exemple</h2>
+<p>Convertisseur de 8 bits, V<sub>ref</sub> = 5 V, entrée à 2 V.</p>
+<ol class="et"><li><span>Nombre de marches : 2⁸ = <b>256</b></span></li><li><span>Quantum : 5 / 256 = <b>0,01953 V</b></span></li><li><span>Nombre : 2 / 0,01953 = 102,4, donc <b>102</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Croire que 8 bits montent à 256. On compte à partir de 0 : le plus grand nombre est <b>255</b>.</p></div>
+<details id="a-quelle-vitesse-mesurer"><summary>À quelle vitesse mesurer ?</summary><p>Il faut mesurer au moins <b>deux fois plus vite</b> que la plus haute fréquence du signal. C'est la règle de Shannon. Une voix au téléphone, jusqu'à 4 kHz, demande 8 000 mesures par seconde.</p></details>
+<details id="et-dans-l-autre-sens"><summary>Et dans l'autre sens ?</summary><p>Un CNA transforme un nombre en tension : V<sub>s</sub> = N × q. C'est lui qui fait sonner ton casque.</p></details>
+<div data-quiz="notion" data-q='[&quot;Tu passes de 8 à 10 bits. Les marches sont…&quot;, 1, [[&quot;2 fois plus petites&quot;, &quot;Ce serait vrai pour un seul bit de plus.&quot;], [&quot;4 fois plus petites&quot;, &quot;Oui. Deux bits de plus : 2 × 2 = 4.&quot;], [&quot;plus grandes&quot;, &quot;Plus de bits, c&#x27;est plus de marches, donc des marches plus petites.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/can-simulateur/" data-appli><b>Conversion analogique-numérique</b><span>Voir une tension devenir un nombre</span></a><a href="/isole-x/qcm/can-numeration/" data-appli><b>QCM CAN et numération</b><span>Binaire, quantum et codes : 41 questions corrigées</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../capteurs/\&quot;&gt;← Comment une carte voit-elle la lumière ?&lt;/a&gt;&lt;a href=\&quot;../ali/\&quot;&gt;Comment grossir le signal trop faible d&#x27;un capteur ? →&lt;/a&gt;&quot;}"><a href="../capteurs/">← Comment une carte voit-elle la lumière ?</a><a href="../ali/">Comment grossir le signal trop faible d'un capteur ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

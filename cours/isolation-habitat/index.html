@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L&#x27;isolation d&#x27;une maison</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--mot)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Énergie et moteurs</a><h1>Comment arrêter de chauffer la rue ?</h1><p>La chaleur va toujours vers le froid. On ne peut pas l'arrêter, mais on peut la ralentir.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Calculer une résistance thermique</li><li>Prévoir les pertes d'un mur</li></ul>
+<h2 id="ajoute-de-l-isolant">Ajoute de l'isolant</h2>
+<p>Mur de béton de 20 cm. Il fait 20 °C dedans et 0 °C dehors.</p>
+<div data-lab="mur"></div>
+<div class="loi"><b>L'idée</b>
+<p>R = e / λ. Plus l'isolant est épais (e, en mètres) et moins il conduit (λ petit), mieux il protège. Les résistances des couches s'additionnent.</p></div>
+<h2 id="10-cm-d-isolant">10 cm d'isolant</h2>
+<ol class="et"><li><span>Convertir : 10 cm = <b>0,10 m</b></span></li><li><span>Diviser par λ = 0,04 : 0,10 / 0,04 = <b>2,5 m²·K/W</b></span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Laisser l'épaisseur en centimètres. Le résultat devient 100 fois trop grand.</p></div>
+<h2 id="par-ou-part-la-chaleur">Par où part la chaleur ?</h2>
+<ul><li>Le toit : environ <b>30 %</b></li><li>Les murs : environ <b>25 %</b></li><li>Les fenêtres : environ <b>15 %</b></li><li>Le plancher : environ <b>7 %</b></li></ul>
+<p>Ces moyennes concernent une maison mal isolée.</p>
+<details id="trois-facons-de-voyager"><summary>Trois façons de voyager</summary><ul><li><b>Conduction</b> : à travers la matière</li><li><b>Convection</b> : portée par l'air ou l'eau en mouvement</li><li><b>Rayonnement</b> : à distance, même dans le vide</li></ul></details>
+<details id="calculer-la-puissance-perdue"><summary>Calculer la puissance perdue</summary><p>U = 1 / R, puis Φ = U × S × (T<sub>int</sub> − T<sub>ext</sub>). S est la surface en m², Φ la puissance en watts.</p></details>
+<div data-quiz="notion" data-q='[&quot;Tu doubles l&#x27;épaisseur d&#x27;isolant. Sa résistance thermique…&quot;, 0, [[&quot;double&quot;, &quot;Oui. R = e / λ : si e double, R double.&quot;], [&quot;est divisée par deux&quot;, &quot;C&#x27;est la perte de chaleur qui diminue, pas la résistance.&quot;], [&quot;ne change pas&quot;, &quot;Elle dépend directement de l&#x27;épaisseur.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/energetique/" data-appli><b>QCM Énergie</b><span>Des questions corrigées sur l&#x27;énergie</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../moteur-courant-continu/\&quot;&gt;Pourquoi une perceuse ralentit-elle quand elle force ? →&lt;/a&gt;&quot;}"><a href="../rendement/">← Quelle part de l'énergie sert vraiment ?</a><a href="../moteur-courant-continu/">Pourquoi une perceuse ralentit-elle quand elle force ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

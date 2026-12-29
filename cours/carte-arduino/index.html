@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La carte Arduino Uno</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Sur quelle broche brancher ton composant ?</h1><p>Un bouton, une LED, un capteur de lumière : ils ne vont pas tous au même endroit.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Choisir la bonne broche</li><li>Choisir la bonne instruction</li></ul>
+<h2 id="dis-ce-que-tu-veux-faire">Dis ce que tu veux faire</h2>
+<div data-lab="broches"></div>
+<div class="loi"><b>L'idée</b>
+<p>Une entrée reçoit une information, une sortie donne un ordre. Le numérique ne connaît que 0 et 1. L'analogique mesure de 0 à 1023.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Brancher un moteur directement sur une broche. Elle fournit environ 20 mA : elle commande, elle n'alimente pas.</p></div>
+<details id="les-deux-fonctions-obligatoires"><summary>Les deux fonctions obligatoires</summary><pre>void setup() {
+  // une seule fois, au démarrage
+}
+
+void loop() {
+  // en boucle, sans fin
+}</pre></details>
+<details id="les-broches-d-alimentation"><summary>Les broches d'alimentation</summary><ul><li><b>5V</b> et <b>3.3V</b> : pour alimenter de petits modules</li><li><b>GND</b> : le 0 V, commun à tout le montage</li><li><b>VIN</b> : alimentation externe, de 7 à 12 V</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Tu veux faire varier la luminosité d&#x27;une LED. Quelle broche ?&quot;, 1, [[&quot;A0&quot;, &quot;A0 mesure une tension, elle ne règle pas une luminosité.&quot;], [&quot;D9&quot;, &quot;Oui. Elle porte le signe ~ : elle sait faire de la PWM.&quot;], [&quot;D2&quot;, &quot;D2 ne sait faire que allumé ou éteint.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/moniteur-arduino/" data-appli data-ordi><b>Moniteur Arduino</b><span>Voir les valeurs des capteurs en direct</span></a><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;tsin&quot;: &quot;&lt;span&gt;&lt;/span&gt;&lt;a href=\&quot;../langage-arduino/\&quot;&gt;Comment un programme prend-il une décision ? →&lt;/a&gt;&quot;}"><span></span><a href="../langage-arduino/">Comment un programme prend-il une décision ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

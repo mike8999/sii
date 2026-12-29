@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les portes logiques ET, OU, NON</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--ard)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Arduino et numérique</a><h1>Pourquoi un micro-ondes refuse-t-il de démarrer porte ouverte ?</h1><p>Il démarre si tu appuies ET si la porte est fermée. Une seule condition ne suffit pas.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Lire une table de vérité</li><li>Traduire une phrase en équation</li></ul>
+<h2 id="essaie-chaque-porte">Essaie chaque porte</h2>
+<div data-lab="porte"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li><b>ET</b> : la sortie vaut 1 si toutes les entrées valent 1</li><li><b>OU</b> : la sortie vaut 1 dès qu'une entrée vaut 1</li><li><b>NON</b> : la sortie est l'inverse de l'entrée</li></ul></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Lire le signe + comme une addition. En logique, + veut dire OU : 1 + 1 = 1.</p></div>
+<h2 id="de-la-phrase-a-l-equation">De la phrase à l'équation</h2>
+<p>« Le four chauffe si on appuie sur Marche (M) et si la porte est fermée (P). »</p>
+<p class="eq">S = M · P</p>
+<details id="combien-de-lignes-dans-une-table-de-verite"><summary>Combien de lignes dans une table de vérité ?</summary><p>Avec n entrées, il y a 2ⁿ lignes : 4 lignes pour 2 entrées, 8 lignes pour 3 entrées.</p></details>
+<div data-quiz="notion" data-q='[&quot;Une sonnette a deux boutons, un à chaque porte. Un seul suffit. Quelle porte logique ?&quot;, 1, [[&quot;ET&quot;, &quot;Il faudrait appuyer sur les deux boutons en même temps.&quot;], [&quot;OU&quot;, &quot;Oui. Un bouton, l&#x27;autre ou les deux : elle sonne.&quot;], [&quot;NON&quot;, &quot;Elle sonnerait quand personne n&#x27;appuie.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;i2d&quot;: &quot;&lt;a href=\&quot;../codage-information/\&quot;&gt;← Comment un thermostat comprend-il la température ?&lt;/a&gt;&lt;a href=\&quot;../microcontroleur/\&quot;&gt;Que cache la puce noire au milieu de la carte ? →&lt;/a&gt;&quot;}"><a href="../codage-information/">← Comment un thermostat comprend-il la température ?</a><a href="../microcontroleur/">Que cache la puce noire au milieu de la carte ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

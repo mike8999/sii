@@ -1,0 +1,11 @@
+<ul class="but"><li>Lire un diagramme d'état</li><li>Écrire une transition</li></ul>
+<h2>Laisse passer le temps</h2>
+<div data-lab="etats"></div>
+<div class="loi"><b>L'idée</b>
+<p>Le système est toujours dans <b>un seul état</b>. Il en change quand la condition écrite sur la flèche devient vraie.</p></div>
+<h2>Construire un diagramme</h2>
+<ol class="et"><li><span>Lister les entrées et les sorties</span></li><li><span>Nommer les états et leurs actions</span></li><li><span>Tracer les flèches</span></li><li><span>Écrire la condition de chaque flèche</span></li></ol>
+<div class="piege"><b>Piège fréquent</b>
+<p>Oublier la flèche de départ. Sans elle, le système ne sait pas dans quel état commencer.</p></div>
+<details><summary>Écrire les conditions dans Stateflow</summary><ul><li><code>[a]</code> : a vaut 1</li><li><code>[!a]</code> : a vaut 0</li><li><code>[a &amp;&amp; b]</code> : a et b valent 1</li><li><code>after(10,sec)</code> : après 10 secondes</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;La lumière est allumée. Quelle condition la fait passer à « éteinte » ?&quot;, 1, [[&quot;[BP]&quot;, &quot;Appuyer sert à allumer, pas à éteindre.&quot;], [&quot;after(30,sec)&quot;, &quot;Oui. Le temps écoulé déclenche le changement d&#x27;état.&quot;], [&quot;Aucune&quot;, &quot;Sans condition remplie, elle resterait allumée.&quot;]]]'></div>

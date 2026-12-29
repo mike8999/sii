@@ -1,0 +1,12 @@
+<ul class="but"><li>Expliquer l'équilibre du pont</li><li>Calculer la tension de sortie</li></ul>
+<h2>Appuie sur la balance</h2>
+<p>Quatre résistances de 350 Ω, sous 5 V. Une seule change.</p>
+<div data-lab="wheatstone"></div>
+<div class="loi"><b>L'idée</b>
+<p>Au repos, les deux côtés sont égaux : la sortie vaut 0 V. Au moindre écart, une tension apparaît. On peut alors l'amplifier.</p></div>
+<p class="eq">V<sub>s</sub> ≈ <span class="fr"><span>V<sub>0</sub></span><span>4 × R</span></span> × Δ R</p>
+<div class="piege"><b>Piège fréquent</b>
+<p>Attendre des volts. La sortie donne des <b>millivolts</b> : il faut un amplificateur avant la carte.</p></div>
+<details><summary>Quand le pont est-il à l'équilibre ?</summary><p>Quand R<sub>1</sub> × R<sub>3</sub> = R<sub>2</sub> × R<sub>4</sub>. Alors V<sub>s</sub> = 0.</p></details>
+<details><summary>Quatre jauges au lieu d'une</summary><p>V<sub>s</sub> ≈ V<sub>0</sub> / (4R) × (ΔR<sub>1</sub> + ΔR<sub>3</sub> − ΔR<sub>2</sub> − ΔR<sub>4</sub>). Si deux jauges s'étirent et deux se compriment, le signal est <b>4 fois plus grand</b>.</p></details>
+<div data-quiz="notion" data-q='[&quot;Les quatre résistances chauffent et augmentent toutes de 1 Ω. Que fait la sortie ?&quot;, 1, [[&quot;Elle augmente beaucoup&quot;, &quot;Regarde les signes : deux s&#x27;ajoutent, deux se retirent.&quot;], [&quot;Elle reste à 0 V&quot;, &quot;Oui. Tout se compense : c&#x27;est un grand avantage du pont.&quot;], [&quot;Elle devient négative&quot;, &quot;Il faudrait que seules R&lt;sub&gt;2&lt;/sub&gt; ou R&lt;sub&gt;4&lt;/sub&gt; augmentent.&quot;]]]'></div>

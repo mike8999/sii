@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le pont de Wheatstone</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment une balance sent-elle quelques grammes ?</h1><p>Une jauge collée sur du métal passe de 350 à 350,1 Ω. Comment voir un si petit changement ?</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Expliquer l'équilibre du pont</li><li>Calculer la tension de sortie</li></ul>
+<h2 id="appuie-sur-la-balance">Appuie sur la balance</h2>
+<p>Quatre résistances de 350 Ω, sous 5 V. Une seule change.</p>
+<div data-lab="wheatstone"></div>
+<div class="loi"><b>L'idée</b>
+<p>Au repos, les deux côtés sont égaux : la sortie vaut 0 V. Au moindre écart, une tension apparaît. On peut alors l'amplifier.</p></div>
+<p class="eq">V<sub>s</sub> ≈ <span class="fr"><span>V<sub>0</sub></span><span>4 × R</span></span> × Δ R</p>
+<div class="piege"><b>Piège fréquent</b>
+<p>Attendre des volts. La sortie donne des <b>millivolts</b> : il faut un amplificateur avant la carte.</p></div>
+<details id="quand-le-pont-est-il-a-l-equilibre"><summary>Quand le pont est-il à l'équilibre ?</summary><p>Quand R<sub>1</sub> × R<sub>3</sub> = R<sub>2</sub> × R<sub>4</sub>. Alors V<sub>s</sub> = 0.</p></details>
+<details id="quatre-jauges-au-lieu-d-une"><summary>Quatre jauges au lieu d'une</summary><p>V<sub>s</sub> ≈ V<sub>0</sub> / (4R) × (ΔR<sub>1</sub> + ΔR<sub>3</sub> − ΔR<sub>2</sub> − ΔR<sub>4</sub>). Si deux jauges s'étirent et deux se compriment, le signal est <b>4 fois plus grand</b>.</p></details>
+<div data-quiz="notion" data-q='[&quot;Les quatre résistances chauffent et augmentent toutes de 1 Ω. Que fait la sortie ?&quot;, 1, [[&quot;Elle augmente beaucoup&quot;, &quot;Regarde les signes : deux s&#x27;ajoutent, deux se retirent.&quot;], [&quot;Elle reste à 0 V&quot;, &quot;Oui. Tout se compense : c&#x27;est un grand avantage du pont.&quot;], [&quot;Elle devient négative&quot;, &quot;Il faudrait que seules R&lt;sub&gt;2&lt;/sub&gt; ou R&lt;sub&gt;4&lt;/sub&gt; augmentent.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/qcm/kirchhoff-pont-diviseur/" data-appli><b>QCM Kirchhoff et pont diviseur</b><span>Des questions corrigées pour aller plus loin</span></a><a href="/isole-x/" data-appli><b>Isole x !</b><span>S&#x27;entraîner à isoler une inconnue</span></a></div>
+<nav class="suite" data-suite="{&quot;tsi&quot;: &quot;&lt;a href=\&quot;../ali/\&quot;&gt;← Comment grossir le signal trop faible d&#x27;un capteur ?&lt;/a&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;}"><a href="../filtrage/">← Comment un caisson ne garde-t-il que les graves ?</a><a href="../fresnel/">Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

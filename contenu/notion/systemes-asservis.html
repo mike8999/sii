@@ -1,0 +1,13 @@
+<ul class="but"><li>Lire un schéma de boucle</li><li>Juger une réponse : précise, rapide, stable</li></ul>
+<h2>Règle le correcteur</h2>
+<p>Plus le gain est grand, plus le système réagit fort à l'erreur.</p>
+<div data-lab="boucle-pid"></div>
+<div class="loi"><b>L'idée</b>
+<p>Mesurer, comparer à la consigne, corriger, recommencer. L'erreur, c'est la consigne moins la mesure.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Pousser le gain au maximum. Le système réagit trop fort, dépasse, revient, dépasse encore : il devient instable.</p></div>
+<h2>Trois qualités</h2>
+<ul><li><b>Précis</b> : il finit près de la consigne</li><li><b>Rapide</b> : il y arrive vite. On mesure le temps pour rester à ± 5 % de la valeur finale</li><li><b>Stable</b> : il ne se met pas à osciller</li></ul>
+<details><summary>P, I, D : trois façons de corriger</summary><ul><li><b>P</b> corrige selon l'erreur du moment</li><li><b>I</b> ajoute les erreurs passées et finit par annuler l'écart</li><li><b>D</b> regarde à quelle vitesse l'erreur change, pour anticiper</li></ul></details>
+<details><summary>Régulation ou asservissement ?</summary><ul><li><b>Régulation</b> : la consigne ne bouge pas, comme un chauffage</li><li><b>Asservissement</b> : la sortie suit une consigne qui change, comme une direction assistée</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Consigne 180 °C, mesure 175 °C. Que fait le four ?&quot;, 0, [[&quot;Il chauffe&quot;, &quot;Oui. L&#x27;erreur vaut + 5 °C, il doit la réduire.&quot;], [&quot;Il s&#x27;arrête&quot;, &quot;Il s&#x27;arrêterait si la mesure dépassait la consigne.&quot;], [&quot;Il baisse la consigne&quot;, &quot;La consigne, c&#x27;est toi qui la choisis.&quot;]]]'></div>

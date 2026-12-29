@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les systèmes asservis</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment un four garde-t-il 180 °C ?</h1><p>Tu ouvres la porte, la température chute. Le four le voit et chauffe plus fort, sans toi.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Lire un schéma de boucle</li><li>Juger une réponse : précise, rapide, stable</li></ul>
+<h2 id="regle-le-correcteur">Règle le correcteur</h2>
+<p>Plus le gain est grand, plus le système réagit fort à l'erreur.</p>
+<div data-lab="boucle-pid"></div>
+<div class="loi"><b>L'idée</b>
+<p>Mesurer, comparer à la consigne, corriger, recommencer. L'erreur, c'est la consigne moins la mesure.</p></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Pousser le gain au maximum. Le système réagit trop fort, dépasse, revient, dépasse encore : il devient instable.</p></div>
+<h2 id="trois-qualites">Trois qualités</h2>
+<ul><li><b>Précis</b> : il finit près de la consigne</li><li><b>Rapide</b> : il y arrive vite. On mesure le temps pour rester à ± 5 % de la valeur finale</li><li><b>Stable</b> : il ne se met pas à osciller</li></ul>
+<details id="p-i-d-trois-facons-de-corriger"><summary>P, I, D : trois façons de corriger</summary><ul><li><b>P</b> corrige selon l'erreur du moment</li><li><b>I</b> ajoute les erreurs passées et finit par annuler l'écart</li><li><b>D</b> regarde à quelle vitesse l'erreur change, pour anticiper</li></ul></details>
+<details id="regulation-ou-asservissement"><summary>Régulation ou asservissement ?</summary><ul><li><b>Régulation</b> : la consigne ne bouge pas, comme un chauffage</li><li><b>Asservissement</b> : la sortie suit une consigne qui change, comme une direction assistée</li></ul></details>
+<div data-quiz="notion" data-q='[&quot;Consigne 180 °C, mesure 175 °C. Que fait le four ?&quot;, 0, [[&quot;Il chauffe&quot;, &quot;Oui. L&#x27;erreur vaut + 5 °C, il doit la réduire.&quot;], [&quot;Il s&#x27;arrête&quot;, &quot;Il s&#x27;arrêterait si la mesure dépassait la consigne.&quot;], [&quot;Il baisse la consigne&quot;, &quot;La consigne, c&#x27;est toi qui la choisis.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a><a href="/isole-x/qcm/energetique/" data-appli><b>QCM Énergie</b><span>Des questions corrigées sur l&#x27;énergie</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../fresnel/\&quot;&gt;← Pourquoi 3 V + 4 V peuvent-ils faire 5 V ?&lt;/a&gt;&lt;a href=\&quot;../../2i2d/\&quot; data-retour&gt;Retour aux chapitres&lt;/a&gt;&quot;}"><a href="../fresnel/">← Pourquoi 3 V + 4 V peuvent-ils faire 5 V ?</a><a href="../../" data-retour>Retour aux chapitres</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>

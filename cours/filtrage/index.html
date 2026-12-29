@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les filtres</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../commun/style.css"></head>
+<body data-racine="../../" style="--theme:var(--sig)">
+<header><div class="in"><a href="../../">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
+<main>
+<div class="tete"><div class="in"><a href="../../" data-retour>Signal et mesure</a><h1>Comment un caisson ne garde-t-il que les graves ?</h1><p>La musique mélange graves et aigus. Le caisson reçoit tout, mais un filtre fait le tri.</p></div></div>
+<div class="in"><div class="corps">
+<ul class="but"><li>Choisir le bon filtre</li><li>Lire une fréquence de coupure</li></ul>
+<h2 id="fais-passer-un-son">Fais passer un son</h2>
+<p>Le filtre coupe à 1 000 Hz.</p>
+<div data-lab="filtre"></div>
+<div class="loi"><b>L'idée</b>
+<ul><li><b>Passe-bas</b> : garde les graves</li><li><b>Passe-haut</b> : garde les aigus</li><li><b>Passe-bande</b> : garde une zone au milieu</li></ul></div>
+<div class="piege"><b>Piège fréquent</b>
+<p>Croire qu'un filtre change la note. Il change la <b>force</b> du signal, jamais sa fréquence.</p></div>
+<details id="fabriquer-un-filtre-passe-bas"><summary>Fabriquer un filtre passe-bas</summary><p>Une résistance et un condensateur suffisent : f<sub>c</sub> = 1 / (2 × π × R × C). Avec 1,6 kΩ et 100 nF, la coupure est à environ 1 000 Hz. Un vrai filtre coupe en douceur, pas d'un coup.</p></details>
+<details id="un-son-est-un-melange"><summary>Un son est un mélange</summary><p>Tout signal périodique est une somme de sinusoïdes : une principale, le <b>fondamental</b>, et d'autres plus rapides, les <b>harmoniques</b>.</p></details>
+<div data-quiz="notion" data-q='[&quot;Un capteur de température est brouillé par des parasites très rapides. Quel filtre ?&quot;, 0, [[&quot;Passe-bas&quot;, &quot;Oui. La température change lentement, les parasites sont rapides.&quot;], [&quot;Passe-haut&quot;, &quot;Tu garderais les parasites et tu perdrais la mesure.&quot;], [&quot;Aucun&quot;, &quot;Les parasites fausseraient chaque lecture.&quot;]]]'></div>
+
+<h2>Pour s'entraîner</h2><div class="apps"><a href="/isole-x/dephasage-fresnel/" data-appli><b>Déphasage et Fresnel</b><span>Des flèches qui tournent et leurs courbes</span></a><a href="/simulateur_falstad_like/" data-appli data-ordi><b>Simulateur de circuits</b><span>Construire un circuit et mesurer</span></a></div>
+<nav class="suite" data-suite="{&quot;2i2d&quot;: &quot;&lt;a href=\&quot;../comparateur/\&quot;&gt;← Comment une veilleuse sait-elle qu&#x27;il fait nuit ?&lt;/a&gt;&lt;a href=\&quot;../fresnel/\&quot;&gt;Pourquoi 3 V + 4 V peuvent-ils faire 5 V ? →&lt;/a&gt;&quot;}"><a href="../comparateur/">← Comment une veilleuse sait-elle qu'il fait nuit ?</a><a href="../pont-wheatstone/">Comment une balance sent-elle quelques grammes ? →</a></nav></div></div>
+</main>
+<footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
+<script src="../../commun/montages.js"></script><script src="../../commun/site.js"></script>
+</body></html>
