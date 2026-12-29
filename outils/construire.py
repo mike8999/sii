@@ -10,12 +10,21 @@ D = Path(__file__).resolve().parent.parent
 B = json.loads((D / "contenu/cours.json").read_text("utf8"))
 NIV = {c["niveau"] for c in B["classes"]}
 index, alertes = [], []
+TH = {t["id"]: t for t in B["themes"]}
+N = D / "contenu/notion"
+lire = lambda f, d: json.loads((N / f).read_text("utf8")) if (N / f).exists() else d
+venus = lire("cours.json", [])  # copiés de Notion par outils/notion.py
+repris = set(lire("etat.json", {}).get("adresses", {}).values())  # adresses déjà publiées depuis Notion : la copie de contenu/ ne sert plus
+L = [dict(c, src=N / f"{c['adresse']}.html") for c in venus] + [dict(c, src=D / f"contenu/{c['adresse']}.html") for c in B["cours"] if c["adresse"] not in repris]
+L.sort(key=lambda c: (list(TH).index(c["theme"]), c["ordre"]))
+suit = lambda c, k: "TOUT" in c["niveaux"] or k["niveau"] in c["niveaux"]
 
 def nb(t):  # espaces insécables devant ? ! : et entre nombre et unité
     t = re.sub(r"(\d) (V|A|mA|W|Ω|kΩ|%)(?!\w)", "\\1\u00a0\\2", t)
+    t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", t)
     return re.sub(r" ([:?!»])(?=[\s<,.]|$)", "\u00a0\\1", t)
 
-def page(chemin, titre, corps, prof, classe="", accueil=None):
+def page(chemin, titre, corps, prof, classe="", accueil=None, theme=""):
     r = "../" * prof or "./"
     ret = accueil or ("SII", r)
     (D / chemin).mkdir(parents=True, exist_ok=True)
@@ -23,13 +32,13 @@ def page(chemin, titre, corps, prof, classe="", accueil=None):
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(titre)}</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="{r}commun/style.css"></head>
-<body data-racine="{r}"{f' data-classe="{classe}"' if classe else ''}>
+<body data-racine="{r}"{f' data-classe="{classe}"' if classe else ''}{f' style="--theme:var(--{theme})"' if theme else ''}>
 <header><div class="in"><a href="{r}">SII</a><div id="rech" role="search"><input id="q" type="search" placeholder="Chercher : loi d'Ohm, LED…" aria-label="Chercher une notion" autocomplete="off"><div id="res" hidden></div></div></div></header>
 <main>
 {corps}
 </main>
 <footer><div class="in"><p>Sciences industrielles de l'ingénieur. Version d'essai.</p></div></footer>
-<script src="{r}commun/site.js"></script>
+<script src="{r}commun/montages.js"></script><script src="{r}commun/site.js"></script>
 </body></html>
 """, "utf8")
 
@@ -67,30 +76,45 @@ def reperes(c, src):
 
 # Cours
 shutil.rmtree(D / "cours", ignore_errors=True)
-L = B["cours"]
-for i, c in enumerate(L):
+def suite(i, l, racine="../../"):
+    lien = lambda k, t: f'<a href="../{k["adresse"]}/">{t}</a>'
+    return (lien(l[i-1], "← " + nb(h(l[i-1]["question"], False))) if i else "<span></span>") + (
+        lien(l[i+1], nb(h(l[i+1]["question"], False)) + " →") if i + 1 < len(l) else f'<a href="{racine}" data-retour>Retour aux chapitres</a>')
+for c in L:
     inconnus = [n for n in c["niveaux"] if n != "TOUT" and n not in NIV]
     if inconnus: alertes.append(f"{c['adresse']} : niveau inconnu {inconnus}")
     if not c["niveaux"]: alertes.append(f"{c['adresse']} : aucun niveau, absent des pages de classe")
-    corps = reperes(c, (D / f"contenu/{c['adresse']}.html").read_text("utf8"))
-    lien = lambda k, s: f'<a href="../{k["adresse"]}/">{s}</a>'
-    suite = (lien(L[i-1], "← " + nb(h(L[i-1]["question"]))) if i else "<span></span>") + (
-        lien(L[i+1], nb(h(L[i+1]["question"])) + " →") if i + 1 < len(L) else '<a href="../../" data-retour>Retour aux chapitres</a>')
-    page(f"cours/{c['adresse']}", texte(c["notion"]), f"""<div class="tete"><div class="in"><a href="../../" data-retour>Électricité et composants</a><h1>{nb(h(c['question']))}</h1><p>{nb(h(c['intro'], False))}</p></div></div>
+    corps, th = reperes(c, c["src"].read_text("utf8")), TH[c["theme"]]
+    meme = [x for x in L if x["theme"] == c["theme"]]
+    nav = {}
+    for k in B["classes"]:
+        if suit(c, k): l = [x for x in meme if suit(x, k)]; nav[k["id"]] = suite(l.index(c), l, f"../../{k['id']}/")
+    page(f"cours/{c['adresse']}", texte(c["notion"]), f"""<div class="tete"><div class="in"><a href="../../" data-retour>{h(th['nom'])}</a><h1>{nb(h(c['question'], False))}</h1><p>{nb(h(c['intro'], False))}</p></div></div>
 <div class="in"><div class="corps">
 {corps}
-<h2>Pour s'entraîner</h2>{applis(c['applis'])}
-<nav class="suite">{suite}</nav></div></div>""", 2)
+{f"<h2>Pour s'entraîner</h2>{applis(c['applis'])}" if c['applis'] else ''}
+<nav class="suite" data-suite="{h(json.dumps(nav, ensure_ascii=False))}">{suite(meme.index(c), meme)}</nav></div></div>""", 2, theme=th["couleur"])
+
+# Une adresse déjà donnée aux élèves ne disparaît jamais
+for a in repris - {c["adresse"] for c in L}:
+    page(f"cours/{a}", "Cours retiré", """<div class="tete"><div class="in"><h1>Ce cours n'est plus en ligne</h1><p>Il sera peut-être de retour bientôt.</p></div></div>
+<div class="in"><p style="margin:30px 0 50px"><a href="../../" data-retour>Voir les autres chapitres</a></p></div>""", 2)
 
 # Classes
+HERO = {"hero": "Règle les deux résistances et regarde la tension de sortie changer. Tu sauras bientôt la prévoir sans essayer.",
+        "ohm": "Règle la tension et la résistance, puis regarde le courant changer. Tu sauras bientôt le prévoir sans essayer."}
 for k in B["classes"]:
-    l = [c for c in L if "TOUT" in c["niveaux"] or k["niveau"] in c["niveaux"]]
-    ids = list(dict.fromkeys(a for c in l for a in c["applis"]))
-    page(k["id"], k["nom"], f"""<div class="hero"><div class="in"><div><h1>Électricité et composants</h1>
-<p style="margin-top:16px">Règle les deux résistances et regarde la tension de sortie changer. Tu sauras bientôt la prévoir sans essayer.</p>
-<a class="btn" href="../cours/{l[0]['adresse']}/">Commencer</a></div><div data-lab="hero"></div></div></div>
-<div class="in"><h2>Les chapitres, {h(k['nom'])}</h2><ul class="chaps">{''.join(f'<li><a href="../cours/{c["adresse"]}/"><b>{nb(h(c["question"]))}</b><span>{h(c["notion"])}</span><i aria-hidden="true">→</i></a></li>' for c in l)}</ul>
-<h2>Tes outils pour ce thème</h2>{applis(ids)}<p style="margin:30px 0 50px"><a href="../">Changer de classe</a></p></div>""", 1, k["id"])
+    l = [c for c in L if suit(c, k)]
+    if not l: alertes.append(f"{k['nom']} : aucun cours"); continue
+    lab = "hero" if any(c["adresse"] == "pont-diviseur" for c in l) else "ohm"
+    listes = ""
+    for t in B["themes"]:
+        m = [c for c in l if c["theme"] == t["id"]]
+        if m: listes += f"""<section class="theme" style="--theme:var(--{t['couleur']})"><h2>{h(t['nom'])}</h2><ul class="chaps">{''.join(f'<li><a href="../cours/{c["adresse"]}/"><b>{nb(h(c["question"], False))}</b><span>{h(c["notion"], False)}</span><i aria-hidden="true">→</i></a></li>' for c in m)}</ul></section>"""
+    page(k["id"], k["nom"], f"""<div class="hero"><div class="in"><div><h1>{h(k['nom'])}</h1>
+<p style="margin-top:16px">{HERO[lab]}</p>
+<a class="btn" href="../cours/{l[0]['adresse']}/">Commencer</a></div><div data-lab="{lab}"></div></div></div>
+<div class="in">{listes}<p style="margin:30px 0 50px"><a href="../">Changer de classe</a></p></div>""", 1, k["id"])
     print(f"{k['nom']} : {len(l)} chapitres")
 
 # Accueil

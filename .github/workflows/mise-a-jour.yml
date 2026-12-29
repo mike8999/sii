@@ -1,0 +1,47 @@
+name: Mettre à jour le site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *" # chaque nuit, vers 3 h ou 4 h à Paris
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: mise-a-jour
+jobs:
+  site:
+    name: Copier Notion et refaire les pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Lire les cours publiés dans Notion
+        id: notion
+        run: python3 outils/notion.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      - name: Fabriquer les pages
+        run: python3 outils/construire.py
+      - name: Enregistrer
+        id: envoi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien n'a changé."; else
+            git commit -qm "Mise à jour depuis Notion"
+            git push
+            echo "envoye=oui" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Demander la mise en ligne
+        if: steps.envoi.outputs.envoye == 'oui' && github.ref == 'refs/heads/main'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Alertes à lire dans le résumé
+        if: steps.notion.outputs.alerte == 'oui'
+        run: |
+          echo "::error::Le site est à jour, mais des cours sont à vérifier. Lis le résumé de cette page."
+          exit 1

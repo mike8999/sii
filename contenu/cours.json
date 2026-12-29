@@ -1,4 +1,8 @@
 {
+ "notion": {
+  "cours": "239325f7-58c0-812d-81de-000b90660b01",
+  "versions": "445325f7-58c0-8118-a535-000b63a1582f"
+ },
  "classes": [
   {
    "id": "tsin",
@@ -17,7 +21,108 @@
    "niveau": "1SI",
    "nom": "Première SI",
    "court": "1SI"
+  },
+  {
+   "id": "tee",
+   "niveau": "T_EE",
+   "nom": "Terminale EE",
+   "court": "T-EE"
+  },
+  {
+   "id": "2i2d",
+   "niveau": "2I2D",
+   "nom": "Terminale STI2D, tronc commun",
+   "court": "2I2D"
+  },
+  {
+   "id": "i2d",
+   "niveau": "I2D",
+   "nom": "Première STI2D",
+   "court": "I2D"
   }
+ ],
+ "themes": [
+  {
+   "id": "elec",
+   "nom": "Électricité et composants",
+   "couleur": "elec"
+  },
+  {
+   "id": "ard",
+   "nom": "Arduino et numérique",
+   "couleur": "ard"
+  },
+  {
+   "id": "sig",
+   "nom": "Signal et mesure",
+   "couleur": "sig"
+  },
+  {
+   "id": "mot",
+   "nom": "Énergie et moteurs",
+   "couleur": "mot"
+  }
+ ],
+ "montages": [
+  "hero",
+  "pont",
+  "noeud",
+  "ohm",
+  "pot",
+  "led",
+  "bouton",
+  "diode",
+  "rc",
+  "bobine",
+  "relais",
+  "bipolaire",
+  "pwm",
+  "broches",
+  "condition",
+  "erreurs",
+  "bits",
+  "thermostat",
+  "porte",
+  "horloge",
+  "boucle",
+  "etats",
+  "ip",
+  "prefixe",
+  "ldr",
+  "cna",
+  "ali",
+  "comparateur",
+  "filtre",
+  "wheatstone",
+  "fresnel",
+  "transfo",
+  "conso",
+  "co2",
+  "chauffe",
+  "feu",
+  "rendements",
+  "mur",
+  "mcc",
+  "mas",
+  "boucle-pid",
+  "vent",
+  "barrage"
+ ],
+ "schemas": [
+  "noeud",
+  "mailles",
+  "recep",
+  "gene",
+  "tour",
+  "bandes",
+  "couleurs",
+  "pull",
+  "pont",
+  "courbe",
+  "potar",
+  "potino",
+  "led",
+  "ex1"
  ],
  "applis": {
   "sim-ohm": {
@@ -68,6 +173,72 @@
    "nom": "Arrondis ! Jungle",
    "desc": "Arrondir correctement un résultat",
    "url": "/isole-x/arrondi/"
+  },
+  "sim": {
+   "nom": "Simulateur de circuits",
+   "desc": "Construire un circuit et mesurer",
+   "url": "/simulateur_falstad_like/",
+   "ordinateur": true
+  },
+  "qcm-cond": {
+   "nom": "QCM Condensateur",
+   "desc": "Des questions corrigées pour vérifier tes acquis",
+   "url": "/isole-x/qcm/condensateur/"
+  },
+  "qcm-can": {
+   "nom": "QCM CAN et numération",
+   "desc": "Binaire, quantum et codes : 41 questions corrigées",
+   "url": "/isole-x/qcm/can-numeration/"
+  },
+  "qcm-reseaux": {
+   "nom": "QCM Réseaux",
+   "desc": "Des questions corrigées, niveau facile",
+   "url": "/isole-x/qcm/reseaux-facile/"
+  },
+  "qcm-python": {
+   "nom": "QCM Python",
+   "desc": "Variables, conditions et boucles",
+   "url": "/isole-x/qcm/python-bases/"
+  },
+  "qcm-energie": {
+   "nom": "QCM Énergie",
+   "desc": "Des questions corrigées sur l'énergie",
+   "url": "/isole-x/qcm/energetique/"
+  },
+  "qcm-sinus": {
+   "nom": "QCM Tensions sinusoïdales",
+   "desc": "Période, fréquence et valeur efficace",
+   "url": "/isole-x/qcm/tensions-sinusoidales/"
+  },
+  "subnet": {
+   "nom": "Calculateur d'adresses IP",
+   "desc": "Réseau, masque et plage d'adresses",
+   "url": "/Calculateur-d-adresse-de-sous-r-seau/"
+  },
+  "fresnel-bd": {
+   "nom": "Les aventures de Fresnel",
+   "desc": "Une BD animée, avec des défis",
+   "url": "/isole-x/fresnel-bd/"
+  },
+  "dephasage": {
+   "nom": "Déphasage et Fresnel",
+   "desc": "Des flèches qui tournent et leurs courbes",
+   "url": "/isole-x/dephasage-fresnel/"
+  },
+  "moteur-dc": {
+   "nom": "Motoréducteur",
+   "desc": "Tension, couple, vitesse et rendement",
+   "url": "/S-QUENCE-4-TP-Motor-ducteur/"
+  },
+  "pompe": {
+   "nom": "Pompe de relevage",
+   "desc": "Puissance hydraulique et choix du moteur",
+   "url": "/Pompe-de-relevage---STI2D/"
+  },
+  "ombrage": {
+   "nom": "Ombrage des panneaux solaires",
+   "desc": "La bonne distance entre deux rangées",
+   "url": "/calculateur-d-ombrage_PV/"
   }
  },
  "cours": [
@@ -83,7 +254,9 @@
    "applis": [
     "qcm-lois",
     "isolex"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 10
   },
   {
    "adresse": "les-resistances",
@@ -96,7 +269,9 @@
    "applis": [
     "sim-ohm",
     "isolex"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 20
   },
   {
    "adresse": "pont-diviseur",
@@ -109,7 +284,9 @@
    "applis": [
     "sim-pont",
     "qcm-pont"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 30
   },
   {
    "adresse": "potentiometres",
@@ -122,7 +299,9 @@
    "applis": [
     "moniteur",
     "can"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 40
   },
   {
    "adresse": "led",
@@ -135,7 +314,9 @@
    "applis": [
     "sim-led",
     "moniteur"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 50
   },
   {
    "adresse": "exercices-electricite",
@@ -148,7 +329,9 @@
    "applis": [
     "qcm-pont",
     "arrondis"
-   ]
+   ],
+   "theme": "elec",
+   "ordre": 900
   }
  ]
 }
