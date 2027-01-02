@@ -154,6 +154,11 @@
    "desc": "Voir une tension devenir un nombre",
    "url": "/can-simulateur/"
   },
+  "ohm-mystere": {
+   "nom": "Ohm mystère",
+   "desc": "Un jeu pour lire les couleurs d'une résistance",
+   "url": "/sii/applis/ohm-mystere/"
+  },
   "montages": {
    "nom": "Quel montage ?",
    "desc": "Reconnaître un montage à ALI, puis calculer Vs",
@@ -273,6 +278,7 @@
    "intro": "Avec une résistance. Plus sa valeur en ohms (Ω) est grande, moins il passe de courant.",
    "applis": [
     "sim-ohm",
+    "ohm-mystere",
     "isolex"
    ],
    "theme": "elec",

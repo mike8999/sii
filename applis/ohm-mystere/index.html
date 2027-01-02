@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ohm mystère</title>
+<meta name="robots" content="noindex">
+<style>
+/* Police du site, resserrée à la largeur prévue pour le jeu */
+@font-face{font-family:LexendJeu;src:url(../../commun/lexend-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:84%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:LexendJeu;src:url(../../commun/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:84%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212}
+:root{--bg:#1c5fa8;--ink:#0d2240;--go:#ffb400;--ok:#0f7a3d;--bad:#c4242b;--soft:#e8eef6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:600 18px/1.3 LexendJeu,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:560px}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}
+button:focus-visible{outline:4px solid var(--go);outline-offset:2px}
+section{background:#fff;border-radius:16px;padding:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px}
+h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.05;white-space:nowrap}
+#easy{margin-left:auto}
+.easy{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 12px;border-radius:12px;background:none;border:2px solid #fff;color:#fff}
+.easy::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 50%,#fff 7px,transparent 8px),rgba(255,255,255,.3)}
+.easy[aria-pressed=true]::before{background:radial-gradient(circle at 24px 50%,var(--ink) 7px,transparent 8px),var(--go)}
+.modes{display:flex;background:#fff;border-radius:12px;overflow:hidden}
+.modes button{min-height:46px;padding:4px 18px;background:none}
+.modes [aria-pressed=true]{background:var(--ink);color:#fff}
+.modes button:focus-visible{outline-offset:-6px}
+</style>
+<header>
+  <h1>Ohm mystère</h1>
+  <button class="easy" id="easy" aria-pressed="false">Débutant</button>
+  <button class="easy" id="five" aria-pressed="false">5 anneaux</button>
+  <div class="modes" id="modes" role="group" aria-label="Mode"></div>
+</header>
+
+<style>
+main{flex:1;min-height:0;display:grid;gap:10px;padding:0 14px 12px}
+.left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.cheer{flex:1;min-height:104px;display:grid;place-items:center;border-radius:16px;background:var(--ok);color:#fff;font-size:clamp(60px,min(27vh,19vw),170px);font-weight:700;line-height:1;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.fact{color:#fff;font-size:18px;font-weight:500;line-height:1.25;padding:0 4px}
+.fact b{color:var(--go);font-weight:700}
+.play{display:flex;flex-direction:column;gap:12px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:54px}
+.goal{font-size:clamp(26px,4.4vw,46px);font-weight:700;line-height:1;white-space:nowrap}
+.say{font-size:19px;line-height:1.2}
+/* La résistance : deux fils, un corps beige aux bouts renflés, quatre anneaux */
+.res{position:relative;height:clamp(64px,17vh,170px);display:flex;justify-content:center;align-items:center}
+.res::before{content:"";position:absolute;left:0;right:0;height:9%;background:#9aa5b1}
+.bodyr{position:relative;width:78%;height:76%;background:#e7c793;display:flex;justify-content:center;gap:6%;padding:0 15%}
+.bodyr::before,.bodyr::after{content:"";position:absolute;top:-16%;bottom:-16%;width:16%;background:#e7c793;border-radius:28% / 40%}
+.bodyr::before{left:-3%}.bodyr::after{right:-3%}
+.band{flex:1;height:100%;padding:0;border-radius:0;background:none;position:relative}
+.band.empty{background:rgba(255,255,255,.55);border:3px dashed var(--ink)}
+.band.next{border:5px solid var(--bg);background:rgba(255,255,255,.3)}
+.band.pale{box-shadow:inset 0 0 0 2px var(--ink)}
+.bodyr .band:last-child{margin-left:8%}
+/* Cinq anneaux : résistance à couche métallique, corps bleu */
+.five .bodyr{gap:4%;padding:0 14%}
+.five .bodyr,.five .bodyr::before,.five .bodyr::after{background:#a5cfe4}
+.five .digits{gap:8px}.five .digits>*{font-size:20px}
+.digits{display:flex;justify-content:center;gap:12px}
+.digits>*{flex:0 1 92px;width:92px;white-space:nowrap;height:52px;border-radius:10px;font-size:26px;font-weight:700;display:grid;place-items:center;background:var(--soft);padding:0}
+.digits .empty{background:#fff;border:3px dashed var(--ink)}
+.digits .next{border:4px solid var(--bg);background:#fff}
+.wait{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.wait i{display:block;height:100%;background:var(--go);transform-origin:left;animation:fill 1.5s linear both}
+@keyframes fill{from{transform:scaleX(0)}}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.keys{--h:clamp(42px,10vh,84px)}
+.keys.tol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.keys.tol button{height:calc(2*var(--h) + 8px);font-size:22px}
+.keys button{height:var(--h);border-radius:10px;font-size:17px;padding:0;background:var(--soft)}
+.keys.num button{font-size:24px;font-weight:700}
+.keys.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.keys button.pale{box-shadow:inset 0 0 0 2px var(--ink)}
+.keys .both{line-height:1.05}.keys .both b{display:block;font-size:1.25em}
+.keys button:active{transform:scale(.95)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts button{min-height:50px;border-radius:12px;background:#fff}
+.acts .go{grid-column:1/-1;background:var(--go);font-size:22px;font-weight:700}
+.log{overflow-y:auto}
+.head{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.key{display:flex;gap:12px}.key span{display:flex;align-items:center;gap:5px}
+.pin{width:15px;height:15px;border-radius:50%;background:#b4bfcd;transform:scale(.5);flex:none}
+.pin.ok{background:var(--ok);transform:none}
+.pin.near{background:#fff;border:4px solid #d95f00;transform:none}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:18px repeat(var(--n),minmax(0,46px)) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px solid var(--soft)}
+.chip{height:38px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--soft)}
+.chip.pale{box-shadow:inset 0 0 0 2px var(--ink)}
+.chip{position:relative}
+.chip.good::after,.chip.wrong::after{content:"✓";position:absolute;top:-9px;right:-11px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--ok);color:#fff;font-size:12px;line-height:16px;text-align:center}
+.chip.good,.chip.wrong{place-items:end start;padding:0 0 3px 6px}
+li .chip.sm{padding-left:3px;font-size:13px}
+.five li{gap:8px;grid-template-columns:18px repeat(var(--n),minmax(0,46px)) minmax(88px,1fr) auto}
+.val{padding-left:4px}
+.chip.wrong::after{content:"✕";background:var(--bad)}
+.val{line-height:1.15;white-space:nowrap;font-size:15px;letter-spacing:-.01em}.val b{display:block;font-size:18px;white-space:nowrap}
+.pins{display:flex;gap:3px}
+@media(orientation:landscape) and (max-width:720px){
+  h1{font-size:20px!important}.easy{font-size:14px;gap:5px}.easy::before{width:28px;height:18px;background-size:28px 18px}
+  .modes button{padding:2px 9px!important;font-size:15px}
+}
+/* Portrait : essais en haut, jeu au milieu, boutons en bas */
+@media(orientation:portrait){
+  .modes{flex:1 0 100%}.modes button{flex:1}
+  main{grid-template-rows:minmax(0,1fr) auto auto}
+  .log{order:-1}
+}
+@media(orientation:portrait) and (max-width:480px){
+  .five .pins{display:grid;grid-template-columns:15px 15px;width:33px}
+  h1{font-size:24px}
+  .easy{padding:4px 9px;font-size:16px;min-height:42px}.easy::before{display:none}
+  .easy[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--ink)}
+  .modes{flex:1 0 100%}.modes button{flex:1;padding:4px}
+  main{padding:0 8px 8px}header{padding:8px 10px}
+  section{padding:10px}
+  .play{gap:9px}
+  .bodyr{width:86%}
+  .say{font-size:17px}li{gap:10px}.keys .both b{font-size:1.1em}
+}
+@media(orientation:landscape){
+  main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr) auto}
+  .left{grid-row:1/3}
+  .fact{grid-column:1/-1}
+  .log{align-self:stretch}
+}
+@media(orientation:landscape) and (max-height:480px){
+  body{min-height:290px;font-size:16px}
+  .cheer{min-height:56px;font-size:min(20vh,17vw)}
+  .fact{font-size:15.5px;line-height:1.2}
+  header{padding:5px 12px;flex-wrap:nowrap}h1{font-size:24px}
+  .modes button{min-height:38px}.easy{min-height:38px;padding:2px 9px}header{gap:8px}.modes button{padding:2px 13px}
+  .five li{gap:6px;grid-template-columns:12px repeat(var(--n),minmax(0,40px)) minmax(80px,1fr) auto}.five.full .val{display:none}.five.full li{grid-template-columns:12px repeat(var(--n),minmax(0,40px)) auto}
+  main{padding:0 12px 6px;gap:8px}
+  section{padding:8px 10px}
+  .play{gap:6px}
+  .top{min-height:38px;gap:12px}.goal{font-size:25px}.say{font-size:16px}
+  .res{height:21vh}
+  .keys{gap:6px;--h:clamp(36px,13.5vh,60px)}.keys button{font-size:15px}
+  .digits>*{height:36px;font-size:20px}
+  .lire .res{height:15vh}.lire .keys{--h:clamp(32px,11vh,50px)}
+  .acts button{min-height:40px}.acts .go{font-size:19px}
+  .head{padding-bottom:4px;font-size:15px}
+  li{grid-template-columns:12px repeat(var(--n),minmax(0,40px)) minmax(66px,1fr) auto;gap:8px;padding:6px 0}
+  .pins{flex-direction:column;gap:1px}li .pin{width:13px;height:13px}
+  .chip{height:30px;font-size:15px}.val{padding-left:7px}.val b{font-size:17px}
+}
+/* Petit téléphone : le titre et les réglages restent sur une ligne */
+@media(orientation:portrait) and (max-width:380px){h1{font-size:20px}header{gap:6px}.easy{padding:4px 7px;font-size:14px}}
+/* Téléphone en paysage, sous la barre « Retour au cours » du site */
+@media(orientation:landscape) and (max-height:300px){
+  body{min-height:236px}
+  header{padding:3px 12px}.modes button,.easy{min-height:34px}
+  main{padding-bottom:4px;gap:5px}section{padding:5px 10px}
+  .play{gap:4px}.top{min-height:28px}
+  .cheer{min-height:44px}
+  .acts{gap:6px}.acts button{min-height:36px}
+  .keys{gap:5px}
+}
+</style>
+<main>
+  <div class="left">
+  <section class="play" id="play" aria-label="Résistance à trouver">
+    <div class="top"><div class="goal" id="goal"></div><p class="say" id="say" role="status"></p></div>
+    <div class="res"><div class="bodyr" id="res"></div></div>
+    <div class="digits" id="digits"></div>
+    <div class="wait" id="wait"></div>
+    <div class="keys" id="keys"></div>
+  </section>
+  <div class="cheer" id="cheer" role="status" hidden>Bravo !</div>
+  </div>
+  <section class="log" id="log" aria-label="Tes essais">
+    <div class="head"><span id="score"></span><span class="key" id="key"><span><i class="pin ok"></i>bien placé</span><span><i class="pin near"></i>mal placé</span></span></div>
+    <ol id="tries"></ol>
+  </section>
+  <div class="acts">
+    <button id="help">Aide</button>
+    <button id="show">Réponse</button>
+    <button class="go" id="next">Suivante</button>
+  </div>
+  <p class="fact" id="fact" hidden></p>
+</main>
+
+<style>
+dialog{width:min(620px,calc(100vw - 16px));max-height:calc(100vh - 12px);margin:auto;border:0;border-radius:18px;padding:16px;color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:rgba(13,34,64,.7)}
+.code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:5px 14px}
+.code div{display:grid;grid-template-columns:minmax(0,1.4fr) 24px minmax(0,1fr);gap:8px;align-items:center;font-size:17px}
+.code .chip{height:32px;font-size:16px}
+.code b{font-size:21px;text-align:center}
+dialog p{margin-top:10px;font-weight:500}
+.tols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.tols .chip{height:32px}
+dialog button{width:100%;min-height:48px;margin-top:12px;border-radius:12px;background:var(--go);font-weight:700;font-size:20px}
+@media(max-height:480px){.code .chip{height:24px}.code{gap:3px 14px}dialog{padding:10px 14px}dialog p{margin-top:4px;font-size:14px;line-height:1.15}.code .chip{font-size:14px}.code b{font-size:17px;line-height:1.1}.code div{font-size:15px}.tols{margin-top:4px}.tols .chip{height:24px;font-size:14px}dialog button{min-height:36px;margin-top:6px;font-size:18px}}
+@media(orientation:landscape) and (max-height:300px){dialog{padding:6px 12px}.code{gap:2px 14px}.code .chip{height:19px;font-size:13px}.code div{font-size:14px;line-height:1}.code b{font-size:15px;line-height:1}dialog p{margin-top:3px;font-size:13px;line-height:1.1}.tols{margin-top:3px}.tols .chip{height:19px;font-size:13px}dialog button{min-height:32px;margin-top:4px;font-size:16px}}
+</style>
+<dialog id="panel" aria-label="Code des couleurs">
+  <div class="code" id="code"></div>
+  <p id="rule"></p>
+  <div class="tols" id="tols"></div>
+  <p id="sa"></p>
+  <p id="sb"></p>
+  <button id="close">OK</button>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// L'indice de la couleur est son chiffre, et la puissance de dix du multiplicateur.
+const COLORS = [
+  ['noir', '#141414', '#fff'], ['marron', '#7b4320', '#fff'], ['rouge', '#d0212b', '#fff'], ['orange', '#f47a12', '#0d2240'], ['jaune', '#ffd91a', '#0d2240'],
+  ['vert', '#16873f', '#fff'], ['bleu', '#1f5fd0', '#fff'], ['violet', '#7d35b5', '#fff'], ['gris', '#8b9199', '#0d2240'], ['blanc', '#ffffff', '#0d2240'],
+  // Tolérances seulement
+  ['or', 'linear-gradient(100deg,#b5860f,#f2d069 45%,#ad7f10)', '#0d2240'], ['argent', 'linear-gradient(100deg,#a4adb8,#f4f6f8 45%,#a0a9b4)', '#0d2240']
+];
+const MULT = ['×1', '×10', '×100', '×1k', '×10k', '×100k', '×1M', '×10M', '×100M', '×1G'];
+// Quatrième anneau. Argent (±10 %) : série E12. Or (±5 %) : série E24.
+// À cinq anneaux (trois chiffres) : rouge (±2 %) série E48, marron (±1 %) série E96.
+const TOL = {1: '±1\u00a0%', 2: '±2\u00a0%', 10: '±5\u00a0%', 11: '±10\u00a0%'};
+const TOLS = () => five ? [1, 2] : [10, 11], SERIE = {1: 'E96', 2: 'E48', 10: 'E24', 11: 'E12'};
+const fine = n => Array.from({length: n}, (_, i) => Math.round(100 * 10 ** (i / n))); // E48 et E96 suivent cette formule
+const E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+const E24 = [10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91];
+const VALUES = {1: fine(96), 2: fine(48), 10: E24, 11: E12};
+const MODES = [
+  {name: 'Coder', start: 'Place les anneaux.'},
+  {name: 'Décoder', start: 'Valeur et tolérance ?'},
+  {name: 'Mystère', start: ''}
+];
+// Une anecdote par victoire. n : seulement à quatre ou à cinq anneaux.
+const FACTS = [
+  {n: 5, t: 'Corps bleu ? C\'est souvent une couche métallique, plus précise et plus stable que le carbone.'},
+  {n: 5, t: 'Il faut trois chiffres pour les résistances précises : 1,02 kΩ ne peut pas s\'écrire avec deux.'},
+  {n: 4, t: 'Corps beige ? C\'est souvent une couche de carbone, simple et bon marché.'},
+  {n: 4, t: 'À ±10 %, une 10 Ω peut monter à 11 Ω et une 12 Ω descendre à 10,8 Ω. Inutile d\'en fabriquer entre les deux !'},
+  {n: 4, t: 'Dans la série E12, chaque valeur vaut environ 1,2 fois la précédente. Il y en a 12 entre 10 et 100.'},
+  {t: 'L\'ohm porte le nom de Georg Ohm, un physicien allemand. Il a publié sa loi en 1827.'},
+  {t: 'Sur un schéma, 4,7 kΩ s\'écrit souvent 4k7 : la lettre remplace la virgule, trop facile à rater.'},
+  {t: 'Il existe des résistances de 0 Ω, avec un seul anneau noir. Elles servent de pont entre deux pistes.'},
+  {t: 'Pour régler la valeur, on creuse une spirale dans la couche. Plus elle est longue, plus la résistance est grande.'},
+  {t: 'Une résistance se branche dans les deux sens. Pour la lire, place l\'anneau de tolérance à droite.'},
+  {t: 'Une résistance transforme l\'électricité en chaleur : c\'est l\'effet Joule, celui du grille-pain.'},
+  {t: 'Les petites résistances de TP supportent souvent un quart de watt. Au-delà, elles chauffent trop.'},
+  {t: 'Beaucoup de résistances CMS portent des chiffres, pas des anneaux : 472 veut dire 47\u00a0×\u00a0100, soit 4,7\u00a0kΩ.'},
+  {t: '« Ne Mangez Rien Ou Jeûnez, Voilà Bien Votre Grande Bêtise » : les initiales donnent les couleurs, de 0 à 9.'},
+  {t: 'Un doute sur une couleur ? L\'ohmmètre tranche : coupe le courant et sors la résistance du circuit.'}
+];
+let seen = []; // anecdotes déjà lues : on les voit toutes avant d'en revoir une
+function pickFact() {
+  const fits = FACTS.map((f, i) => i).filter(i => !FACTS[i].n || FACTS[i].n === (five ? 5 : 4));
+  let left = fits.filter(i => !seen.includes(i));
+  if (!left.length) { seen = seen.filter(i => !fits.includes(i)); left = fits; }
+  const i = left[Math.floor(Math.random() * left.length)];
+  seen.push(i);
+  return i;
+}
+const CODER = 0, LIRE = 1, MYSTERE = 2, DELAY = 1500;
+let easy = false; // Débutant : le chiffre est écrit sur chaque couleur
+let five = false; // cinq anneaux au lieu de quatre
+let g, timer, score = Array.from({length: 6}, () => [0, 0]); // par mode, à quatre puis à cinq anneaux : trouvées, du premier coup (Mystère : meilleur nombre d'essais)
+
+const D = () => five ? 3 : 2; // nombre de chiffres : le multiplicateur suit, puis la tolérance
+const ohms = c => +c.slice(0, D()).join('') * 10 ** c[D()];
+const tally = () => score[g.mode + (five ? 3 : 0)];
+function format(v) {
+  const [n, u] = v >= 1e9 ? [v / 1e9, 'GΩ'] : v >= 1e6 ? [v / 1e6, 'MΩ'] : v >= 1e3 ? [v / 1e3, 'kΩ'] : [v, 'Ω'];
+  return `${n.toLocaleString('fr-FR', {maximumFractionDigits: 2})} ${u}`;
+}
+const digit = (k, i) => i > D() ? TOL[k] : i === D() ? MULT[k] : k;
+const size = mode => D() + (mode === MYSTERE ? 1 : 2); // en Mystère, la tolérance est donnée comme indice
+const pale = k => k === 9 ? 'pale' : '';
+const paint = k => `style="background:${COLORS[k][1]};color:${COLORS[k][2]}"`;
+
+function start(mode, last) {
+  let code;
+  do {
+    const tol = TOLS()[Math.floor(Math.random() * 2)], all = VALUES[tol], v = all[Math.floor(Math.random() * all.length)];
+    code = [...String(v)].map(Number).concat(Math.floor(Math.random() * (five ? 5 : 6)), tol);
+  } while (String(code) === String(last));
+  g = {mode, code, guess: Array(size(mode)).fill(null), tries: [], helped: easy, end: '', say: MODES[mode].start || `Anneau ${COLORS[code.at(-1)][0]} : valeur de la série ${SERIE[code.at(-1)]}.`};
+  draw();
+}
+
+// 2 = bien placé, 1 = ailleurs, 0 = absent
+function marks(code, guess) {
+  const left = [], out = guess.map((k, i) => k === code[i] ? 2 : (left.push(code[i]), 0));
+  guess.forEach((k, i) => {
+    const at = left.indexOf(k);
+    if (!out[i] && at >= 0) { out[i] = 1; left.splice(at, 1); }
+  });
+  return out;
+}
+
+const explain = c => c.map((k, i) => `${COLORS[k][0]} ${digit(k, i)}`).join(', ');
+
+function check() {
+  if ($('panel').open) return;
+  const t = g.guess, right = t.map((k, i) => k === g.code[i]), s = tally();
+  g.tries.push(t);
+  if (right.every(Boolean)) {
+    g.end = 'won';
+    g.fact = pickFact();
+    s[0]++;
+    if (g.mode === MYSTERE) s[1] = s[1] ? Math.min(s[1], g.tries.length) : g.tries.length;
+    else if (g.tries.length === 1 && !g.helped) s[1]++;
+    g.say = explain(g.code);
+    g.say = g.say[0].toUpperCase() + g.say.slice(1);
+  } else if (g.mode === MYSTERE) {
+    g.guess = t.map(() => null);
+    g.say = `${format(ohms(t))} : c'est trop ${ohms(t) < ohms(g.code) ? 'petit' : 'grand'}.`;
+  } else {
+    // On garde ce qui est juste, il ne reste qu'à corriger le reste.
+    g.guess = t.map((k, i) => right[i] ? k : null);
+    const i = right.indexOf(false);
+    // Hors Débutant, l'élève déduit lui-même le chiffre à partir de la valeur qu'il a codée.
+    g.say = g.mode === LIRE ? `Anneau ${i + 1} : ${COLORS[g.code[i]][0]} ne vaut pas ${digit(t[i], i)}.`
+      : easy ? `${COLORS[t[i]][0]} vaut ${digit(t[i], i)}. Corrige.` : `Tu as codé ${format(ohms(t))} ${TOL[t.at(-1)]}.`;
+    g.say = g.say[0].toUpperCase() + g.say.slice(1);
+  }
+  draw();
+  if (g.end) $('next').focus({preventScroll: true});
+}
+
+function draw() {
+  const lire = g.mode === LIRE, next = g.guess.indexOf(null), over = !!g.end;
+  const slot = (k, i, inside) => k === null
+    ? `<button class="band empty ${i === next ? 'next' : ''}" data-slot="${i}" aria-label="case ${i + 1} vide"></button>`
+    : inside(k, i);
+  $('easy').setAttribute('aria-pressed', easy);
+  $('five').setAttribute('aria-pressed', five);
+  $('modes').innerHTML = MODES.map((m, i) => `<button data-mode="${i}" aria-pressed="${i === g.mode}">${m.name}</button>`).join('');
+  $('play').className = `play ${lire ? 'lire' : ''} ${five ? 'five' : ''}`;
+  $('log').className = `log ${five ? 'five' : ''} ${lire || easy ? 'full' : ''}`;
+  $('goal').textContent = over || g.mode === CODER ? `${format(ohms(g.code))} ${TOL[g.code.at(-1)]}` : '? Ω';
+  $('say').textContent = g.say;
+  $('cheer').hidden = $('fact').hidden = g.end !== 'won';
+  $('fact').innerHTML = g.end === 'won' ? `<b>Le saviez-vous ?</b> ${FACTS[g.fact].t}` : '';
+  const bands = lire || over ? g.code : g.mode === MYSTERE ? [...g.guess, g.code.at(-1)] : g.guess;
+  $('res').innerHTML = bands.map((k, i) => slot(k, i, k => lire || over || i > D() && g.mode === MYSTERE
+    ? `<span class="band ${pale(k)}" role="img" aria-label="${COLORS[k][0]}" ${paint(k)}></span>`
+    : `<button class="band ${pale(k)}" data-slot="${i}" aria-label="Enlever ${COLORS[k][0]}" ${paint(k)}></button>`)).join('');
+  $('digits').hidden = !lire || over;
+  $('digits').innerHTML = lire ? g.guess.map((k, i) => slot(k, i, k => `<button data-slot="${i}" aria-label="Enlever ${digit(k, i)}">${digit(k, i)}</button>`)).join('') : '';
+  // Les touches proposées dépendent de l'anneau en cours.
+  const at = next < 0 ? 0 : next, six = lire && at === D(), last = at > D(), keys = last ? TOLS() : [...Array(six ? 6 : 10).keys()];
+  $('keys').className = `keys ${lire ? 'num' : ''} ${six ? 'six' : last ? 'tol' : ''}`;
+  $('keys').innerHTML = keys.map(k => lire
+    ? `<button data-key="${k}" ${easy ? `class="${pale(k)}" ${paint(k)}` : ''}>${digit(k, at)}</button>`
+    : `<button data-key="${k}" class="${pale(k)} ${easy ? 'both' : ''}" ${paint(k)}>${COLORS[k][0]}${easy ? `<b>${digit(k, at)}</b>` : ''}</button>`).join('');
+  clearTimeout(timer);
+  const full = next < 0 && !over;
+  if (full && !$('panel').open) timer = setTimeout(check, DELAY);
+  $('wait').innerHTML = full ? '<i></i>' : '';
+  for (const id of ['keys', 'wait', 'help', 'show']) $(id).hidden = over;
+  $('next').hidden = !over;
+  const s = tally();
+  $('score').textContent = `Trouvées : ${s[0]}` + (g.mode === MYSTERE ? (s[1] ? `, record : ${s[1]} essai${s[1] > 1 ? 's' : ''}` : '') : easy ? '' : `, du premier coup : ${s[1]}`);
+  $('key').hidden = g.mode !== MYSTERE;
+  $('tries').style.setProperty('--n', size(g.mode));
+  $('tries').innerHTML = g.tries.map((t, n) => {
+    const m = marks(g.code, t), v = ohms(t), goal = ohms(g.code);
+    // Le chiffre n'est écrit sur la couleur qu'en Débutant.
+    const chips = t.map((k, i) => {
+      const mark = g.mode === MYSTERE ? '' : k === g.code[i] ? 'good' : 'wrong';
+      return `<span class="chip ${mark} ${i >= D() ? 'sm' : ''} ${lire ? '' : pale(k)}" ${lire ? '' : paint(k)} aria-label="${lire ? '' : COLORS[k][0]} ${digit(k, i)}${mark === 'good' ? ', juste' : mark ? ', faux' : ''}" role="img">${lire || easy ? digit(k, i) : ''}</span>`;
+    }).join('');
+    const pins = g.mode === MYSTERE ? `<span class="pins" role="img" aria-label="${m.filter(x => x === 2).length} bien placés, ${m.filter(x => x === 1).length} mal placés">${[...m].sort((a, b) => b - a).map(x => `<i class="pin ${['', 'near', 'ok'][x]}"></i>`).join('')}</span>` : '';
+    return `<li><span>${n + 1}</span>${chips}<span class="val"><b>${format(v)}</b>${lire ? '' : g.mode === CODER ? TOL[t.at(-1)] : v === goal ? 'trouvé' : v < goal ? 'trop petit' : 'trop grand'}</span>${pins}</li>`;
+  }).join('');
+  $('log').scrollTop = $('log').scrollHeight;
+  try { localStorage.setItem('ohm-mystere', JSON.stringify({g, score, easy, five, seen})); } catch {}
+}
+
+$('code').innerHTML = COLORS.slice(0, 10).map((c, k) => `<div><span class="chip ${pale(k)}" ${paint(k)}>${c[0]}</span><b>${k}</b><span>${MULT[k]}</span></div>`).join('');
+const fillHelp = () => {
+  $('rule').textContent = five ? 'Anneaux 1 à 3 : les chiffres. Anneau 4 : le multiplicateur. Anneau 5 : la tolérance.' : 'Anneaux 1 et 2 : les chiffres. Anneau 3 : le multiplicateur. Anneau 4 : la tolérance.';
+  $('sa').textContent = five ? 'E48 (rouge) : 48 valeurs, comme 100, 105, 110, 115, 121, 127…' : 'E12 (argent) : 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82.';
+  $('sb').textContent = five ? 'E96 (marron) : 96 valeurs, comme 100, 102, 105, 107, 110, 113…' : 'E24 (or) : ajoute 11, 13, 16, 20, 24, 30, 36, 43, 51, 62, 75, 91.';
+  $('tols').innerHTML = TOLS().map(k => `<span class="chip" ${paint(k)}>${COLORS[k][0]} ${TOL[k]}</span>`).join('');
+};
+$('panel').addEventListener('close', () => draw());
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const {mode, key, slot} = b.dataset;
+  if (mode) return start(+mode);
+  if (b.id === 'five') { five = !five; return start(g.mode); }
+  if (b.id === 'easy') { easy = !easy; if (easy && !g.end) g.helped = true; draw(); return; }
+  if (b.id === 'next') return start(g.mode, g.code);
+  if (b.id === 'close') return $('panel').close();
+  if (b.id === 'help') { g.helped = true; clearTimeout(timer); fillHelp(); $('panel').showModal(); return; }
+  if (b.id === 'show') { g.end = 'shown'; g.say = explain(g.code); g.say = g.say[0].toUpperCase() + g.say.slice(1); draw(); $('next').focus({preventScroll: true}); return; }
+  if (slot) { g.guess[slot] = null; draw(); return; }
+  if (key) {
+    const i = g.guess.indexOf(null);
+    if (i < 0) return;
+    g.guess[i] = +key;
+    draw();
+    $('keys').querySelector(`[data-key="${key}"]`)?.focus({preventScroll: true});
+  }
+});
+
+function boot() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem('ohm-mystere')); } catch {}
+  saved?.score?.forEach((x, i) => { score[i] = x; });
+  easy = !!saved?.easy;
+  five = !!saved?.five;
+  seen = saved?.seen ?? [];
+  if (saved?.g && !saved.g.end && TOLS().includes(saved.g.code.at(-1))) { g = saved.g; draw(); } else start(saved?.g?.mode ?? CODER);
+}
+boot();
+}
+</script>
+</body>
+</html>
