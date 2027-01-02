@@ -154,6 +154,11 @@
    "desc": "Voir une tension devenir un nombre",
    "url": "/can-simulateur/"
   },
+  "montages": {
+   "nom": "Quel montage ?",
+   "desc": "Reconnaître un montage à ALI, puis calculer Vs",
+   "url": "/isole-x/montages/"
+  },
   "qcm-lois": {
    "nom": "QCM Lois de l'électricité",
    "desc": "Des questions corrigées pour vérifier tes acquis",

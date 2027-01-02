@@ -145,6 +145,7 @@
   "notion": "L'amplificateur (ALI)",
   "intro": "Un micro donne quelques millivolts. Il en faut des centaines de fois plus pour que la carte l'entende.",
   "applis": [
+   "montages",
    "sim",
    "isolex"
   ]
