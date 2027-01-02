@@ -7,6 +7,7 @@ Les chapitres viennent de Notion. Chaque nuit, ou avec le bouton **Actions > Met
 - `contenu/cours.json` : classes, thèmes, applis, bases Notion, et chapitres propres à GitHub (exercices). Une fois publié depuis Notion, un chapitre n'est plus lu dans `contenu/<adresse>.html`.
 - `outils/construire.py` : fabrique les pages.
 - `commun/montages.js` : les montages à régler, appelés dans Notion par `[montage : nom]`. Un nouveau montage doit aussi être ajouté à la liste `montages` de `contenu/cours.json`.
+- `applis/` : applis hébergées dans ce site (Ohm mystère). Elles sont déclarées dans la liste `applis` de `contenu/cours.json`.
 - `commun/` : style, scripts, police Lexend (licence OFL jointe) et index de recherche.
 
 La clé de lecture Notion est dans le secret `NOTION_TOKEN` du dépôt (Settings > Secrets and variables > Actions).
